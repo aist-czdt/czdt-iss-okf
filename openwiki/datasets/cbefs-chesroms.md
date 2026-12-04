@@ -15,3 +15,9 @@ relations:
 * Trigger config: `zarr_config_url` ending `cbefs_cfg.yaml`.
 * Default variables `oxygen,salt`; resolution 0.005°.
 * Collections: `chesroms_ECB_HR_avg-{surface,bottom}-{nowcast,forecast}` (sigma layer s0 = surface, s19 = bottom; `_1` nowcast, `_2` forecast).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

@@ -13,3 +13,9 @@ relations:
 # czdt-ftp-ingest
 
 Do not route production requests here until upload + cataloging are implemented (see [FTP staging](../pipelines/ftp-staging.md)).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

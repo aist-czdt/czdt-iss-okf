@@ -27,3 +27,9 @@ Routine ingest is automated. The [CMR subscriber](../services/cmr-subscriber.md)
 ## How agents fit
 
 Agents assist; they do not replace the people who do this work. A person reviews every change to the bundle and adds `verified` to a page they have checked. No page has been reviewed yet. The [agent roles](../agents/index.md) are a design proposal and none is built.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-fable-5-2` on 2026-12-03; nobody has checked it.
+<!-- /review:generated -->

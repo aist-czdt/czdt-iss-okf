@@ -56,3 +56,9 @@ This is GET-only. The catalog needs a Bearer token (checked 2026-12-03): without
 A source published behind real time needs a longer window. MERRA-2 holds no items in the last 31 days, so run it with `--window 60`.
 
 First run, 2026-11-05: `precipitation` failed on the window (MERRA-2 at 31 days; LIS TotalPrecip with 25 of 31 days), and `water-clarity` failed on the extent (Kd490 NRT collection bbox).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-05; nobody has checked it.
+<!-- /review:generated -->

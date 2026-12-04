@@ -36,3 +36,9 @@ Input: a meeting transcript, or a named expert plus the questions addressed to t
 Procedure: the `czdt-okf-interviewer` skill. In short: extract each claim with its speaker and timestamp, classify it against the bundle (new / corroborates / contradicts / uncertain), write new knowledge as drafts, and turn contradictions and hedged statements into one-line open questions for a named person.
 
 Two sources agreeing is recorded as `corroborates`. That raises a reviewer's confidence, but it is not `verified`.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-interviewer/claude-opus-5-5` on 2026-11-07; nobody has checked it.
+<!-- /review:generated -->

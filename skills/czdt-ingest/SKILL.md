@@ -27,6 +27,7 @@ The knowledge is an Open Knowledge Format v0.2 bundle at `${CLAUDE_PLUGIN_ROOT}/
 ## Trust rules
 
 * `status: draft`, or no `verified` entry, means a machine wrote it and no human has signed it. Say so when it decides an action.
+* Every page ends with a `## Review state` section that says the same in words. Report it for each page your answer rests on.
 * `status: deprecated` concepts describe fixed behaviour. Read their "Upstream status" section before acting on them.
 * A concept tagged `proposed` (e.g. `pipelines/ease2-preprocessing.md`) is a design, not a deployed capability. Escalate; do not submit jobs that depend on it.
 * An essential-variable layer with `route: no-route` or `route: ease2` (proposed) cannot be ingested today. Escalate with its `gap` text.
@@ -50,8 +51,7 @@ The knowledge is an Open Knowledge Format v0.2 bundle at `${CLAUDE_PLUGIN_ROOT}/
 A correction is a pull request to `https://github.com/aist-czdt/czdt-iss-okf`. Edit the concept, add a dated `log.md` entry, and run:
 
 ```
-python tools/okf_validate.py bundle/czdt-ingest --strict
-python tools/okf_manifest.py
+sh tools/okf_refresh.sh
 ```
 
 Never set `verified` yourself; a named human does.

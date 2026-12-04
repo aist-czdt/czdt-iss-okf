@@ -58,3 +58,9 @@ Algorithms: **L** localized, **G** gridding, **S** LIS, **C** CBEFS, **P** produ
 | source_granule_id | --source-granule-id | — | no | L | 3e88ee6; set by the gridding/DAAC stage, forwarded to zarr2cog |
 
 STAC concat (runner `.maap/run_stac_concat.sh`, 3e88ee6) takes its own set of parameters: `stac_collection`, `sdap_collection`, `sdap_base_url`, `variable`, `start_date`/`end_date` or `days_back`, `zarr_version`, `force_concat`. They are listed in [STAC concat](../pipelines/stac-concat.md).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

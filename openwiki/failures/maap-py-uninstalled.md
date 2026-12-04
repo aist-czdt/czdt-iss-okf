@@ -19,3 +19,9 @@ relations:
 
 `build.sh` now ends with `conda run -n ingest pip install 'maap-py<5'` and a comment that maap-py "has been observed to be uninstalled somehow by the above conda step". Aug-2026 history (PR #20) contains a run of `debug: build script conda/pip env` commits chasing this.
 Escalate to a developer: requires a new algorithm build. An automation agent should never attempt to edit build scripts in production.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

@@ -32,3 +32,9 @@ RECEIVED → PLANNED → VALIDATED → [AWAITING_APPROVAL] → SUBMITTED → PRO
 * Retry budget 2 per run; exponential spacing ≥ 15 min.
 * Human gates: new collection, `upsert=true`, new dataset, any `escalate` remediation.
 * Deterministic, LLM-light: the orchestrator should be ordinary code (e.g. a workflow engine) with LLM calls only inside specialist agents.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

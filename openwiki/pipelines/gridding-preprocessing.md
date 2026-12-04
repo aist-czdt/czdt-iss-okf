@@ -30,3 +30,9 @@ relations:
 * Expected output filename is coupled to `local_download_path` (`--output` is set from it by the runner). Changing `local_download_path` without understanding this breaks step 5.
 * Sample algo YAML still describes `input_s3` as "raw LIS NetCDF" (copy-paste drift).
 * PR #20 (2026-08) needed ~15 debug commits to get conda/maap-py right on DPS — see [maap-py uninstalled](../failures/maap-py-uninstalled.md).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

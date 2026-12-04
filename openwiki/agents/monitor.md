@@ -23,3 +23,9 @@ Checks every 2–5 min (poll) or on CMSS event:
 * parent failed + catalog job running ⇒ cancel catalog job, FAILED.
 * catalog job exit 0 ⇒ parse `=== CATALOG JOB SUMMARY ===`; `Failed collections: N>0` ⇒ FAILED; else hand to verifier.
 * CBEFS runs ⇒ expect 4 catalog jobs.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

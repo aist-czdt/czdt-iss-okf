@@ -24,3 +24,9 @@ This is the main reason job status alone cannot be trusted: completion must be d
 ## Upstream status (3e88ee6): mitigated
 
 STAC calls go through `_stac_send` with retries and `raise_for_status`. A failed collection is added to `failed_collections`, and the catalog job then **exits 1** ("Catalog job failed STAC operations - review logs"). The CMSS product notification is still assembled for every collection. Job status is now meaningful, but [verify-stac-publication](../computations/verify-stac-publication.md) remains the proof that items are live. (https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/src/catalog_job.py)
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. The page is deprecated: it describes behavior that has been fixed or replaced.
+<!-- /review:generated -->

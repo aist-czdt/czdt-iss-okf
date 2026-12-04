@@ -36,6 +36,8 @@ tools/
   okf_graph.py                   bundle → graph.json / graph.jsonld / graph.cypher / graph.graphml
   ev_scaffold.py                 pgSTAC catalog → bundle/czdt-ingest/essential-variables/*.md (keeps hand-written notes)
   okf_manifest.py                bundle → okf.bundle.json (generated manifest; --check fails if stale)
+  okf_review.py                  front matter → the "Review state" section at the end of each page (--check fails if stale)
+  okf_refresh.sh                 runs okf_review, okf_manifest, okf_graph and the validator in order
 okf.bundle.json                  generated manifest: counts, statuses, human-verified share, content_sha256
 .claude-plugin/plugin.json       Claude Code plugin (name czdt-iss-okf)
 skills/czdt-ingest/SKILL.md      the skill an agent loads: how to walk the bundle, trust rules, human gates
@@ -52,12 +54,15 @@ claude --plugin-dir .
 
 The plugin is named `czdt-iss-okf`. It provides the `czdt-ingest` skill, which reads the bundle, and the `czdt-okf-interviewer` skill. In Claude Code they appear as `czdt-iss-okf:czdt-ingest` and `czdt-iss-okf:czdt-okf-interviewer`.
 
-After any bundle change, run `python tools/okf_manifest.py` and commit `okf.bundle.json` with it. CI (`.github/workflows/ci.yml`) checks on every push that the bundle passes `okf_validate.py --strict`, that `okf_manifest.py --check` is current, and that `graph/` matches a fresh `okf_graph.py` run.
+After any bundle change, run `sh tools/okf_refresh.sh` and commit what it changes. CI (`.github/workflows/ci.yml`) checks on every push that the bundle passes `okf_validate.py --strict`, that each page's review section and `okf.bundle.json` are current, and that `graph/` matches a fresh `okf_graph.py` run.
+
+Every page ends with a `## Review state` section that says in words whether a person has reviewed it. `tools/okf_review.py` writes it from the page's front matter (`verified`, `status`, `generated`, `stale_after`), because some readers, OpenWiki's MCP tools among them, do not return front matter to an agent. Do not edit the section by hand: change the front matter and rerun the tool.
 
 ## Use
 
 ```bash
 pip install pyyaml pystac requests
+sh tools/okf_refresh.sh                                     # after any change: review sections, manifest, graph, validator
 python tools/okf_validate.py bundle/czdt-ingest --strict
 python tools/okf_validate.py bundle/czdt-ingest --trust     # which TRUST-17 norms each agent still lacks
 python tools/okf_graph.py bundle/czdt-ingest --out graph

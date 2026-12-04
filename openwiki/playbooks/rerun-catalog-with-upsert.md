@@ -20,3 +20,9 @@ No need to reprocess data: the catalog job only needs the parent's outputs.
 2. **Human gate**: upsert replaces existing items.
 3. Submit `czdt-iss-catalog-job` (same version the pipeline uses, currently `v0.1.9`) with `parent_job_id=<original>`, `collection_id`, `mmgis_host`, `titiler_token_secret_name`, `cmss_logger_host`, `upsert=true`.
 4. After it exits, run [verify-stac-publication](../computations/verify-stac-publication.md) against the same `catalog.json`. Close the run only if `ok=true`.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

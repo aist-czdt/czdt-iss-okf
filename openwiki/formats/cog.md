@@ -12,3 +12,9 @@ relations:
 # COG
 
 Legacy `ingest.py` writes EPSG:4326, DEFLATE + PREDICTOR=2 via `gdal.Translate(format="COG")`; filename `<input_base>_<VARIABLE>.tif`. Validation for agents: `rio cogeo validate` and CRS/bounds match the STAC item.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

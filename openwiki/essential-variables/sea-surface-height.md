@@ -84,3 +84,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 ## Notes
 
 * SWOT L2 KaRIn is a swath product: it is onboarded by the gridding route (`swot_cfg.yaml`). The collection bbox is global, but the items cover the East Coast box [-82.51, 22.82, -66.73, 45.31]. (live pgSTAC check 2026-11-05; /datasets/pace-swot-gridding.md)
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

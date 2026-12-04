@@ -17,3 +17,9 @@ if not job.id:
 ```
 
 Poll with `job.retrieve_status()`; terminal statuses: succeeded, failed, deleted, revoked. Treat anything else as in-progress, with a wall-clock cap.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Its author is not recorded, and nobody has checked it.
+<!-- /review:generated -->

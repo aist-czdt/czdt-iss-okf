@@ -12,3 +12,9 @@ tags: [skill, executor]
 3. Capture stdout as the receipt JSON. Non-JSON stdout ⇒ the run is invalid.
 4. Run the concept's `attester` with `--receipt <file>` plus the same inputs; attach both receipt and attester exit code to the run record.
 5. Never edit receipts after the attester has run.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Its author is not recorded, and nobody has checked it.
+<!-- /review:generated -->

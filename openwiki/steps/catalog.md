@@ -15,3 +15,9 @@ relations:
 # catalog
 
 In the localized pipeline this step only **submits** the [catalog job](../pipelines/catalog-job.md); the actual publication happens after the parent DPS job succeeds. "Pipeline job succeeded" therefore does **not** mean "product is discoverable" — completion must be judged on the catalog job plus an API check.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

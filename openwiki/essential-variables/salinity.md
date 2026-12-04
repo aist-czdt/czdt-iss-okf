@@ -144,3 +144,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 * **CAP ≠ RSS.** GIBS's "CAP" layers are JPL CAP V5; RSS V6 is a different algorithm. Confirm which one a number should come from before onboarding. (CMR lookup 2026-11-05)
 * **CBEFS salt in pgSTAC stops in 2025**: nowcast on 2025-08-27, bottom forecast on 2025-10-01. The MMGIS site tree lists `chesroms_ECB_HR_avg-{salt,oxygen,temp}` nodes that are not in this pgSTAC. Ask the ISS team where current CBEFS lands before treating it as keep-up. (live pgSTAC check 2026-11-05)
 * Latency: RSS 8-day is about 2 weeks; monthly is months.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

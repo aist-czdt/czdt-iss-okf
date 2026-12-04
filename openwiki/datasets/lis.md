@@ -13,3 +13,9 @@ relations:
 # LIS
 
 Handling: algorithm `czdt-iss-preprocess-lis`; input from S3 only. Zarr config name not recorded in repo — add when known.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

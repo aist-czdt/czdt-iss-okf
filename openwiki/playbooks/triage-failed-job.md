@@ -24,3 +24,9 @@ relations:
    * `escalate` ⇒ open an issue with the evidence bundle.
 4. No match ⇒ escalate **and** send the evidence to the [knowledge curator](../agents/knowledge-curator.md) to draft a new failure concept (`status: draft`).
 5. Never retry more than twice per run; never flip `upsert` without the human gate.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

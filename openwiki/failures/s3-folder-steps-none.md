@@ -17,3 +17,9 @@ relations:
 # S3 folder input crashes localized pipeline
 
 Folder inputs are supported only by the gridding pipeline (commit "Add support for s3 folder input"). Fix: route folder inputs to gridding if a gridding config applies; otherwise expand to one job per `.nc` object.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

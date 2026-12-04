@@ -12,3 +12,9 @@ relations:
 # Zarr
 
 Stores are directories; DPS output discovery identifies them by prefix name ending `.zarr`. Access modes used by transformers: `stage` (copy local) and `mount`.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

@@ -61,3 +61,9 @@ Added upstream in PR #11 (`stac-cat`, merged into `main` before 3e88ee6). The CZ
 | maap_host | no | api.maap-project.org | |
 
 The DPS registration YAML for this runner is not in `.maap/sample-algo-configs/` at 3e88ee6. Get the registered algorithm id and version from MAAP before submitting.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-05; nobody has checked it. Check it again after 2027-02-05.
+<!-- /review:generated -->

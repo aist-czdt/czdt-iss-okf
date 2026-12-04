@@ -19,3 +19,9 @@ Typical upstream causes, most likely first:
 2. `variables` names don't exist after subselection rename.
 3. Parent actually failed but the catalog job was still waiting ([failure](./failed-parent-retried-48h.md)).
 4. Localized pipeline `local_catalog` warning *"No STAC catalog file found"* is non-fatal — the parent still "succeeds".
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

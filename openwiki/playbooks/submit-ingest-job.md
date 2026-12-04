@@ -22,3 +22,9 @@ relations:
 5. Submit via maap-py (`submitJob(identifier=<tag>, algo_id, version, queue="maap-dps-czdt-worker-8gb", **params)`). Tag convention: `CMR_subscriber_ingest_<concept_id>` so the catalog job inherits it.
 6. Write run record: `{run_id, parent_job_id, algo_id, version, params (secrets by name only), receipts:[validate, select], submitted_at}`.
 7. Hand off to [monitor](../agents/monitor.md).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

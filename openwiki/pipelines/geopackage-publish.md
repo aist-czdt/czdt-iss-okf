@@ -21,3 +21,9 @@ relations:
 * Layer detection = diff of layer list before/after datastore creation with sleeps of 1 s and 3 s, then REST PUT to rename the featureType. If verification throws, it **assumes success**.
 * WFS URL reported: `<host>/czdt/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=czdt:<layer>&outputFormat=application/json&maxFeatures=10000`.
 * No STAC item is created for vector products — they are notified to CMSS only.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

@@ -232,3 +232,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 * Run families: `daily_flood_prediction_forecast-*` holds the 5-day forecasts and `daily_flood_prediction-*` the nowcast. `flood_prediction_YYYY-MM-DD-*` and `daily_flood_prediction_YYYYMMDD-*` are single runs, and owner-prefixed ids are what-if runs ([workflow outputs](./workflow-outputs.md)).
 * `FloodedFrac_tavg` covers [-77.7, 36.4, -75.2, 39.9], a smaller box than the other LIS variables. `lis_FloodedFrac_tavg` is a legacy underscore id with a 1970/global collection extent; its items sit in the Chesapeake box. (live pgSTAC check 2026-11-05)
 * Permanent water should be masked upstream, before impact assessment. A "calm day" mask can still carry antecedent flooding (Idalia before Ophelia). A percentile mask (pixels flooded ~95% of the time) was offered on 2026-11-05. (CZDT status meeting 2026-11-05)
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

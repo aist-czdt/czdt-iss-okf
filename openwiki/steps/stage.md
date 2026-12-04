@@ -17,3 +17,9 @@ relations:
 Inputs: `granule_id` + `collection_id` (DAAC) **or** `input_s3` **or** `input_netcdf` (local/HTTP/S3) — mutually exclusive in argparse.
 Output: local file under `local_download_path` (default `output`).
 Pre-check an agent can run cheaply: CMR granule search returns exactly 1 hit and the first OnlineAccessURL is a `.nc`/`.nc4`/`.h5` data file.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

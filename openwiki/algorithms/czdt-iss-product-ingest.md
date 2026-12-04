@@ -14,3 +14,9 @@ relations:
 # czdt-iss-product-ingest
 
 Inputs include `on_demand` and `job_queue` (sub-job queue; defaults to the parent's `job_info.job_queue`). Uses the root `environment.yml` build (no transformers checkout, because steps run as separate DPS algorithms).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. The page is deprecated: it describes behavior that has been fixed or replaced.
+<!-- /review:generated -->

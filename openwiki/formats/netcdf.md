@@ -12,3 +12,9 @@ relations:
 # NetCDF
 
 Profiling checks an agent should run before submission (`xarray.open_dataset`): data variable names, coordinate names, CRS attrs, curvilinear vs regular grid (curvilinear ⇒ needs a preprocessor such as CBEFS or gridding), time dimension length.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

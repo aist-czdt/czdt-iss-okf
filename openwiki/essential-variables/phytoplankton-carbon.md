@@ -138,3 +138,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 
 * CBEFS has **no phytoplankton forecast**, yet SDAP `listDatasets` still returns the four `chesroms_*-phytoplankton` collections.
 * PACE POC and phytoplankton carbon follow the same archive/NRT split as chlorophyll: science ends 2026-03-25 and NRT starts 2026-04-01. Units are mg m⁻³.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

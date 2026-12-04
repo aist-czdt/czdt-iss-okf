@@ -25,3 +25,9 @@ relations:
 ```
 python references/computations/select_algorithm.py --job-json job.json
 ```
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

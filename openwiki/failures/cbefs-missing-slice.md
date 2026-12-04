@@ -16,3 +16,9 @@ relations:
 # CBEFS slice missing
 
 Result is a partial publication (e.g. surface collections updated, bottom not). Triage must list which of the four collections got new items before deciding to rerun.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

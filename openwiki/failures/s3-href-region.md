@@ -19,3 +19,9 @@ relations:
 
 Fixed in catalog job ≥ v0.1.8, covered by `test/test_catalog_job_fixes.py`. If this signature reappears, the pipeline is submitting an old catalog-job version.
 The legacy generic pipeline still has the pre-fix pattern (assigns `None` href if conversion fails, duplicates OGC URIs per asset).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. The page is deprecated: it describes behavior that has been fixed or replaced.
+<!-- /review:generated -->

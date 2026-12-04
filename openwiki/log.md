@@ -5,6 +5,11 @@ title: Bundle change log
 
 # Log
 
+## 2026-12-04
+
+* Every page now ends with a `## Review state` section, written by `tools/okf_review.py` from the page's front matter. It says in words whether a person has reviewed the page, who drafted it, and when to check it again. The reason: OpenWiki's MCP tools return page sections and not front matter, so an agent reading through them could not tell a reviewed page from a draft. Measured on 2026-12-04 with the same question through both readers: the agent that read the files said the pages were unreviewed drafts, and the agent that read through OpenWiki did not.
+* CI now checks that each review section matches its front matter. `tools/okf_refresh.sh` runs the review, manifest and graph tools in order.
+
 ## 2026-12-03
 
 * The bundle moved to the team repository `czdt-iss-okf`, and the Claude Code plugin was renamed from `czdt-okf` to `czdt-iss-okf`. It now lives in `openwiki/` so OpenWiki's MCP tools can serve it, `bundle/czdt-ingest` is a link to it, and links in page bodies are relative to the page.

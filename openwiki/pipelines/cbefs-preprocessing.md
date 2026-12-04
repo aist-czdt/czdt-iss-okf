@@ -29,3 +29,9 @@ relations:
 The user-supplied `collection_id` is ignored. Each child submits its own [catalog job](./catalog-job.md) — so one CBEFS run yields 4 catalog jobs, all pointing at the *same* parent job id and therefore the same `catalog.json` (the last one written wins). Agents verifying a CBEFS run must check all four collections.
 
 In production this runs via the localized algorithm when `zarr_config_url` ends with `cbefs_cfg.yaml`. The standalone runner `run-cbefs-preprocessing.sh` forwards `$@` instead of reading `_job.json`, so the standalone algorithm is likely non-functional under DPS positional inputs (plausible, not reproduced).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

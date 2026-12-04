@@ -15,3 +15,9 @@ relations:
 * Trigger configs: `pace_cfg.yaml`, `swot_cfg.yaml` (as `zarr_config_url`), plus `gridding_config_url`.
 * Multi-dimensional variables (e.g. spectral PACE bands) require `variable_subselections` to become 2-D rasters.
 * Often submitted by `granule_id` (DAAC staging inside the gridding pipeline).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

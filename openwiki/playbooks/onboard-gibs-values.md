@@ -40,3 +40,9 @@ A GIBS layer is a pre-coloured picture. It is fast to draw, but no pixel holds a
 
 * Do not invert a continuous GIBS palette and call the result a value: an rgb is a bin, not a number. Categorical palettes such as DSWx classes are the exception, because their rgb→class mapping is exact.
 * Do not write to production pgSTAC from a dry run. Dry runs end at `zarr2cog`, and only step 6 catalogs.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-05; nobody has checked it.
+<!-- /review:generated -->

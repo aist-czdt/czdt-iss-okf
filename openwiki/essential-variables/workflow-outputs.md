@@ -55,3 +55,8 @@ A run's collection id is `<owner or run>-<variable>`. Its parameters are not rec
 
 ## Notes
 
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

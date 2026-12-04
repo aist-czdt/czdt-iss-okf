@@ -16,3 +16,9 @@ relations:
 # Failed DPS step not detected
 
 Also: `deleted` is retried (treated as in-progress) for up to 48 h. PIPELINE_UPDATES.md documents a `JobFailedException` that would fix this; it is not in the repo. Triage should look up the *previous* sub-job's status when this signature appears.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

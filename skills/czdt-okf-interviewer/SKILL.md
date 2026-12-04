@@ -30,9 +30,8 @@ What people said is kept apart from the bundle. Interview Records name speakers,
 6. **Close the loop.** Add a dated `log.md` entry, update the section indexes, then run:
 
    ```
+   sh tools/okf_refresh.sh
    python tools/okf_validate.py bundle/czdt-ingest --strict --trust
-   python tools/okf_graph.py bundle/czdt-ingest --out graph
-   python tools/okf_manifest.py
    ```
 
    Report the claim counts (new / corroborates / contradicts / uncertain) and the open questions per person.

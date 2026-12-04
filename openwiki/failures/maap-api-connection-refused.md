@@ -33,3 +33,9 @@ auto_retry once after the MAAP API health check passes. If the job was killed by
 ## Upstream status (3e88ee6)
 
 Commit c500cce adds retries to MAAP API calls and S3 downloads in the pipelines too, not only at client init. 85b8f5f retries STAC API calls; `BackoffUtils.fatal_code` retries HTTP 401, 418, 429, 500, 502, 503 and 504 and network errors with no response; any other status gives up at once. Transient refusals should now self-heal inside the job.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

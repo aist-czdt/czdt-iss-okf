@@ -20,3 +20,9 @@ relations:
 * Upload key: `<s3_prefix>/<collection_id>/<filename>`; role assumed via STS if `role_arn`.
 * Exit codes: 2 not found, 3 download, 4 upload, 5 file, 6 value, 7 runtime, 1 other.
 * The localized and gridding pipelines import `search_and_download_granule` and skip the upload.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

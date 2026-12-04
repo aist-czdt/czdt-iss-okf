@@ -149,3 +149,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 * **EASE-2 route: proposed, not deployed.** SMAP L2/L3/L4, SMAP/Sentinel-1 and NISAR are HDF5 on EASE-2 grids, which netcdf2zarr cannot read directly because it expects 1-D lat/lon. The [EASE-2 preprocessor](../pipelines/ease2-preprocessing.md) converts them to CF lat/lon NetCDF; its maths and readers have been prototyped. Until `czdt-iss-preprocess-ease2` is registered on DPS, an agent escalates to developers at step 1 of the playbook instead of submitting anything.
 * SMAP L2/L3 "9 km" is a posting; the radiometer resolves ~36 km. SMAP/Sentinel-1 is the only 1 km SMAP product. NISAR L3 is provisional/beta.
 * LIS `SoilMoist_tavg_0` is the model's top layer over the LIS domain.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

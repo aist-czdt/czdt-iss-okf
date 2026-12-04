@@ -24,3 +24,9 @@ relations:
 | Routing by config filename | `.maap/localized-pipeline/run-localized-pipeline.sh` |
 
 Agents should treat these as facts **of this commit** — the bundle's `stale_after` exists for this reason.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

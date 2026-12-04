@@ -35,3 +35,9 @@ Handling: the [EASE-2 preprocessor](../pipelines/ease2-preprocessing.md), **prop
 ## Open conflict (2026-11-06)
 
 The team said some SMAP L3 products may need no preprocessor (evidence record ER-2026-11-06-01, claim 18, hedged). This concept says every SMAP product needs the EASE-2 route. Open question 5 in that record asks which L3 products were meant. Until it is answered, follow this concept.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-06; nobody has checked it.
+<!-- /review:generated -->

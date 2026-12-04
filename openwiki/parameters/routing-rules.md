@@ -55,3 +55,9 @@ input_netcdf set (localized only)    → netcdf  (checked first)
 See the table in [localized pipeline](../pipelines/localized-pipeline.md). `concat` needs both the flag and explicit step.
 
 An intake agent should evaluate these with the deterministic [select-algorithm computation](../computations/select-algorithm.md), not by re-reading prose.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

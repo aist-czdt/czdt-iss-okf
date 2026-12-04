@@ -30,3 +30,9 @@ Unknown statuses also raise `ValueError` while the log says "Will retry".
 ## Upstream status (3e88ee6): fixed
 
 PR #23 and commit 8ac5311 add a `ParentJobFailed` exception for failed/revoked/dismissed/offline/deduped, plus `deleted` past a grace period. The poll loop gives up on it (`giveup=lambda e: isinstance(e, ParentJobFailed)`), and `main()` exits 1. A failed parent now fails the catalog job within one poll. The monitor rule above is needed only for algorithm versions older than catalog job v0.2.5. (https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/src/catalog_job.py)
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. The page is deprecated: it describes behavior that has been fixed or replaced.
+<!-- /review:generated -->

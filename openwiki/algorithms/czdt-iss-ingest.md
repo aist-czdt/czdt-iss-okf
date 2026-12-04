@@ -13,3 +13,9 @@ relations:
 # czdt-iss-ingest
 
 Positional runner (`run_ingest_from_daac.sh $1..$5`): granule_id, collection_id, s3_bucket, s3_prefix, role_arn. `local_download_path` is declared but not passed (defaults to `output`).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

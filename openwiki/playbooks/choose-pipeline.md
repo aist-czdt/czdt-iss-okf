@@ -24,3 +24,9 @@ relations:
 3. **Run** [select-algorithm](../computations/select-algorithm.md) with the draft params; the receipt must agree with step 2. Disagreement ⇒ stop and escalate (the bundle or the request is wrong).
 4. If variables are multi-dimensional, add `variable_subselections` ([grammar](../parameters/variable-subselection.md)).
 5. If you need concat, set **both** `enable_concat=true` and `steps=...,concat,...`.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

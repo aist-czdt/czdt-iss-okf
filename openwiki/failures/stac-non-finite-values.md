@@ -21,3 +21,9 @@ At 3e88ee6, `sanitize_stac_dict` handles inf/nan in two ways:
 * **Structural** fields (`bbox`, `geometry`, `extent`, `proj:*`): the record raises `StacApiError` naming the path, because the georeferencing is wrong and must not be written.
 
 Remediation: a warning needs no action. A `StacApiError` on coordinates means the source grid is bad: open the Zarr, find the NaN coordinate (often a fill value on a lat/lon edge), fix the config's coordinate handling and re-run.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-05; nobody has checked it.
+<!-- /review:generated -->

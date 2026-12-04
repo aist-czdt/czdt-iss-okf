@@ -17,3 +17,9 @@ relations:
 # Triage agent
 
 Two-stage: deterministic signature match first (cheap, auditable); LLM reasoning only when no or multiple signatures match, and its conclusion must cite log lines and bundle concepts.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

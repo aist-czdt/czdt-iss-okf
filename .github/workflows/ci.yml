@@ -3,6 +3,7 @@
 #   * the question queue and the TRUST-17 report build
 #   * okf.bundle.json matches the bundle (counts, statuses, content_sha256): okf_manifest.py --check
 #   * graph/ matches the bundle: okf_graph.py regenerated into a temp dir and compared
+#   * each page's "Review state" section matches its front matter: okf_review.py --check
 name: ci
 
 on:
@@ -41,6 +42,9 @@ jobs:
           set -eu
           for b in bundle/*/; do python tools/okf_gaps.py "${b%/}" --json >/dev/null; done
           python tools/okf_validate.py bundle/czdt-ingest --trust >/dev/null
+
+      - name: Review state is current
+        run: python tools/okf_review.py bundle/czdt-ingest --check
 
       - name: Manifest is current
         run: python tools/okf_manifest.py --check

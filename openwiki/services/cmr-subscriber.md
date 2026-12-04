@@ -26,3 +26,9 @@ Owner: the team member who maintains the CMR subscriptions (named in evidence re
 This is consistent with the catalog-job tag default `CMR_subscriber_ingest_<concept_id>` ([CMR](./cmr.md)).
 
 For an automated [intake agent](../agents/intake.md), these listeners are the event source. Today, adding a subscription is a manual step done by its owner.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-interviewer/claude-opus-5-5` on 2026-11-07; nobody has checked it.
+<!-- /review:generated -->

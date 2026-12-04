@@ -17,3 +17,9 @@ relations:
 # enable_concat ignored
 
 Prevent at submission: [validate-job-params](../computations/validate-job-params.md) warns when `enable_concat=true` and `steps` is `all`. Fix: set `steps` explicitly, e.g. `netcdf2zarr,concat,zarr2cog,catalog`. Note that in the localized path concat only receives one store anyway.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

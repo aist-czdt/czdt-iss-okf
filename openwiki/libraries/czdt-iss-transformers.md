@@ -20,3 +20,9 @@ Modules imported by this repo:
 `.preprocessors.lis.lis_preprocessor.preprocess_lis_data`, `.preprocessors.cbefs.cbefs_preprocessor.main`, `.preprocessors.gridding.gridding_preprocessor.main`.
 
 **Not analysed in this bundle.** A follow-up bundle should cover the zarr config schema, STAC collection naming inside zarr2cog, and preprocessor internals — they are the knowledge an onboarding agent needs most.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

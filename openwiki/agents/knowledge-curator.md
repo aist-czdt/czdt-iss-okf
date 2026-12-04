@@ -18,3 +18,9 @@ relations:
 * On unmatched triage: draft `/failures/<slug>.md` with signature + evidence, `status: draft`.
 * Runs `tools/okf_validate.py` and `tools/okf_graph.py` in CI; PRs must keep the bundle conformant.
 * Adds `verified: - { by: human:<id>, at: ... }` only when a human approves the PR.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

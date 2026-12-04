@@ -15,3 +15,9 @@ relations:
 # NASA CMR
 
 Collection concept ids look like `C3620139643-OB_CLOUD` (provider suffix). The catalog-job tag default `CMR_subscriber_ingest_<concept_id>` indicates jobs are triggered by a CMR subscription service outside this repo — the natural event source for an automated intake agent. That service is the [CMR subscriber](./cmr-subscriber.md).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

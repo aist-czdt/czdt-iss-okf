@@ -85,3 +85,9 @@ State the variable and collection, the datetime of the newest catalog item, the 
 * Is the bounding box in step 2 the one the team uses for the CZDT domain?
 * How should a team member without operator access do step 3: the MAAP console's batch search, or something else?
 * Who is asked when step 2 cannot be done because the source is not in CMR?
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-fable-5-2` on 2026-12-04; nobody has checked it.
+<!-- /review:generated -->

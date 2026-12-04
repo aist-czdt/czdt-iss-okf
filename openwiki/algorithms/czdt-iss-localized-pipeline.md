@@ -22,3 +22,9 @@ relations:
 * Required: `s3_bucket`, `role_arn`, `cmss_logger_host`, `mmgis_host`, `titiler_token_secret_name`, `zarr_config_url`. Exactly one of `granule_id` / `input_s3` / `input_netcdf`.
 * Declared-but-unused input: `transformers_path` (removed from Python).
 * **Unpinned dependency**: transformers `master` at build time ⇒ the same algorithm version can behave differently between builds. Record `git log -1` from the build log in every run record.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

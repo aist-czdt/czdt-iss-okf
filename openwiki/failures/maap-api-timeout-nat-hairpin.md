@@ -31,3 +31,9 @@ None needed now (`deprecated`). If MAAP API timeouts come back, check first whet
 ## Note for triage
 
 As of 2026-11-06, the team reports no general class of pipeline error remaining: new errors are looked at one by one, and some are EV-specific. Two other things seen that week were brief service outages, not failure modes: SDAP was offline for a short time, and 444 jobs sat queued during an AWS outage.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-interviewer/claude-opus-5-5` on 2026-11-07; nobody has checked it. The page is deprecated: it describes behavior that has been fixed or replaced.
+<!-- /review:generated -->

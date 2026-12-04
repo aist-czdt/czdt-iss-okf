@@ -16,3 +16,9 @@ relations:
 # Dataset profiler
 
 Profile is produced by deterministic code (`xarray.open_dataset(...).to_dict(data=False)`); the LLM only interprets it (e.g. "curvilinear ROMS grid ⇒ needs preprocessor"). Profiles are stored and linked from the dataset concept.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

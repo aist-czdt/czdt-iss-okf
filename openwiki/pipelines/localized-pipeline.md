@@ -60,3 +60,9 @@ Default steps (`--steps all`) from `get_enabled_steps()`:
 * `--variables` is split on **commas** here (PIPELINE_UPDATES.md shows space-separated — that applies to the generic pipeline).
 * Outputs are written to `./output/` (`<base>.zarr`, `*.tif`, `catalog.json`) and harvested by DPS.
 * Exit codes: 6 ValueError, 7 RuntimeError, 8 NotImplementedError, 1 other — see [exit codes](../parameters/exit-codes.md).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer. Check it again after 2026-12-14.
+<!-- /review:generated -->

@@ -17,3 +17,9 @@ Mitigation: pin a tag/commit in build.sh; until then, the job runner records the
 ## Field report (2026-11-06), unreconciled
 
 In the 2026-11-06 meeting the team said a preprocessor change takes effect only after a new release tag and a re-registered algorithm version ([register a new algorithm version](../playbooks/register-algorithm-version.md)). That suggests transformers is now pinned at release, which contradicts the `build.sh` read above. Open question 1 in evidence record ER-2026-11-06-01 asks which. Until it is answered, keep both readings, and keep recording the transformers commit in every run record.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

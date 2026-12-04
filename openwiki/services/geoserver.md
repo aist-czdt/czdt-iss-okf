@@ -13,3 +13,9 @@ relations:
 # GeoServer
 
 Workspace `czdt`, user `ingest`, password secret `geoserver_secret`. `geoserver_ingest.py` is also a CLI (create-workspace, upload-shapefile, upload-geopackage, create-postgis-store, list-*). CLI defaults are `admin/geoserver` — never use defaults against a shared server.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

@@ -171,3 +171,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 
 * LIS flooded fraction × GPW v4. The MMGIS site carries two `impacted_population` nodes, one a 0-1 fraction and one a head count. These collections are **counts**.
 * The GeoServer `wms_impacted_*` overlays are the county/tract aggregation (GeoPackage → GeoServer); see [GeoPackage publish](../pipelines/geopackage-publish.md).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

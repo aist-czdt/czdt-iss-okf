@@ -22,3 +22,9 @@ In September 2026, MUR SST COGs held Kelvin modulo 256 (0..51, land 0) although 
 
 * **Detect.** Upstream's build now runs `verify_cog_roundtrip.py`. It writes a float64 Zarr the way cf2zarr does, converts it with `zarr2cog.convert_timeslice_to_cog`, reads the COG back, and fails the build if the values differ. At run time, a COG whose range is 0..255 for a field that physically cannot be (SST in K) is this failure.
 * **Remediate.** Rebuild the algorithm image so it passes the round trip, then re-ingest the affected days with `upsert=true`. Human gate: this rewrites production items.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-05; nobody has checked it.
+<!-- /review:generated -->

@@ -25,3 +25,9 @@ relations:
 6. **Promote**: full run; [verify publication](../computations/verify-stac-publication.md); knowledge curator writes a new `/datasets/<name>.md` with the config URL and quirks.
 7. **Keep-up window**: schedule [STAC concat](../pipelines/stac-concat.md) with `days_back=31` so SDAP holds the rolling window.
 8. **File it under its essential variable**: re-run `tools/ev_scaffold.py`, give the collection a STAC `title` matching its MMGIS label, and pass [verify-ev-onboarded](../computations/verify-ev-onboarded.md). For a layer MMGIS shows only as a GIBS picture, follow [onboard GIBS values](./onboard-gibs-values.md).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

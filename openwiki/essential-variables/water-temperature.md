@@ -91,3 +91,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 
 * CBEFS domain: Chesapeake Bay only, [-77.37, 36.55, -75.03, 39.61]. ROMS output is regridded to 0.005°. Sigma layer s0 is the surface and s19 the bottom; `_1` is the nowcast and `_2` the forecast. (/datasets/cbefs-chesroms.md)
 * **pgSTAC stops in 2025** (see [salinity](./salinity.md)). STAC titles now read `VIMS CBEFS : …` (catalog clean-up). (live pgSTAC check 2026-11-05)
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

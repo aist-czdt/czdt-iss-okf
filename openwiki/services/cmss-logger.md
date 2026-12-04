@@ -15,3 +15,9 @@ relations:
 * `POST {host}/product` body `{"concept_id", "ogc":[item urls], "uris":[asset hrefs], "job_id"}` — optional Bearer, 10 s timeout.
 * All failures are swallowed as warnings. A missing product event is therefore not proof the pipeline failed, and vice-versa.
 * The product event is the natural completion signal an automated monitor should subscribe to, cross-checked with the STAC API.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

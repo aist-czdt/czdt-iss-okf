@@ -62,3 +62,9 @@ This is not the same as a write blocked on the network path. That returns HTTP 4
 
 * Does the current catalog host still answer an unauthorized write with HTTP 200? It did on 2026-11-20, after the host move.
 * What does the secrets client do when a secret is missing? On 2026-09-28 it returned an error object, which was then sent as the token. A comment in `catalog_job.py` says it raises a string instead. Which holds for the `maap-py` in the current image is not confirmed.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-fable-5-2` on 2026-12-04; nobody has checked it.
+<!-- /review:generated -->

@@ -71,3 +71,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 
 * **`C4124887231-OB_CLOUD-Kd_wavelength_490` has a wrong collection extent.** The bbox is [-6.75, 12.15, 53.4, 54.6], but the items cover [-82.51, 22.82, -66.73, 45.31]. A STAC search filtered on the collection extent over the US coast will miss it. The catalog job merges only the temporal extent into an existing collection, so a re-ingest will not fix this: PUT the collection with the right spatial extent (human-gated, production). See [collection extent disagrees with items](../failures/collection-extent-mismatch.md). (live pgSTAC check 2026-11-05)
 * `a_wavelength_490` and `aph_wavelength_490` hold one item each (2026-08-04). They are not keep-up. (live pgSTAC check 2026-11-05)
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

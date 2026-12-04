@@ -25,3 +25,9 @@ Seen on 2026-11-05 (`ev_scaffold.py --probe-items`):
 **Why a re-ingest does not fix it.** For an existing collection, the [catalog job](../pipelines/catalog-job.md) merges the temporal extent but keeps the stored spatial extent, only clamping it to ±180/±90 (`_fix_spatial_extent`, 3e88ee6).
 
 **Remediate.** PUT the collection with the union of its item bboxes. This is a production write, so a human approves it. Then re-run verify-ev-onboarded.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-05; nobody has checked it.
+<!-- /review:generated -->

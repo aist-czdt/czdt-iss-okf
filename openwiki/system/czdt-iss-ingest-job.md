@@ -59,3 +59,9 @@ Algorithms are registered on MAAP with container `maap_base:v4.2.0`, queue `maap
 ## Known weak points
 
 See [failure modes](../failures/index.md) and [risks](../risks/index.md); documentation drift is significant — README/CLAUDE.md describe files (`pipeline_daac.py`, `pipeline_netcdf.py`, `async_job.py`) that do not exist.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer. Check it again after 2026-12-14.
+<!-- /review:generated -->

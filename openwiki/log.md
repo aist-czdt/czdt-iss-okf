@@ -11,6 +11,8 @@ title: Bundle change log
 * New failure modes: [catalog queue starved](./failures/catalog-queue-starved.md), from the stalls of 2026-11-20 and 2026-11-24, and [STAC write rejected with HTTP 200](./failures/stac-write-rejected-http-200.md), from 2026-09-28. The second is still live: at `9145993` the catalog job does not read the response body.
 * The three pages cite the ingest code at `9145993` and evidence records `SR-2026-11-20-01` and `SR-2026-09-28-01`. Names, account details and addresses stay in those records.
 * All three are `status: draft` with no `verified` entry, and each ends with the points a reviewer should confirm.
+* Every page now ends with a `## Review state` section, written by `tools/okf_review.py` from the page's front matter. It says in words whether a person has reviewed the page, who drafted it, and when to check it again. The reason: OpenWiki's MCP tools return page sections and not front matter, so an agent reading through them could not tell a reviewed page from a draft. Measured on 2026-12-04 with the same question through both readers: the agent that read the files said the pages were unreviewed drafts, and the agent that read through OpenWiki did not.
+* CI now checks that each review section matches its front matter. `tools/okf_refresh.sh` runs the review, manifest and graph tools in order.
 
 ## 2026-12-03
 

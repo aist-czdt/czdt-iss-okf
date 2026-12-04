@@ -17,3 +17,9 @@ relations:
 # Config author
 
 Loops: draft → validate-job-params → fix errors (max 3) → hand off. Environment constants (hosts, secret names, bucket, role ARN) come from a per-environment profile, never generated.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

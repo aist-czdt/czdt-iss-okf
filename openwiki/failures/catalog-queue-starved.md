@@ -58,3 +58,9 @@ Afterwards, confirm in the catalog as in step 4 of [triage a variable that has s
 
 * Do the SWOT and PACE pipeline jobs still run on a different queue from their catalog jobs?
 * Has the scheduled STAC concat's `job_queue` changed since 2026-11-24?
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-fable-5-2` on 2026-12-04; nobody has checked it.
+<!-- /review:generated -->

@@ -43,3 +43,9 @@ relations:
 * Existing collection ⇒ items are always upserted regardless of `--upsert`; new collection ⇒ `insert` unless `--upsert`, which conflicts on re-runs ([failure](../failures/bulk-insert-conflict.md)).
 * Only the asset keyed `asset` is reported in `uris`.
 * Before v0.2.5 a failed parent did not fail fast ([failure](../failures/failed-parent-retried-48h.md), fixed in PR #23).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

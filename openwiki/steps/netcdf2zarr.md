@@ -25,3 +25,9 @@ cf2zarr.convert_cf_to_zarr(config_path=zarr_config_url, input_path=src,
 DPS-chained equivalent: algorithm `CZDT_NETCDF_TO_ZARR:master` with `zarr_access=stage`, `pattern=*.nc|*.nc4`.
 
 The **zarr config** (`zarr_config_url`, S3) is the dataset-specific knowledge artifact; its filename also selects the preprocessor (`pace_cfg.yaml`, `swot_cfg.yaml`, `cbefs_cfg.yaml`). Configs are not in this repo — an onboarding agent must fetch and read an existing one before authoring a new one ([playbook](../playbooks/onboard-new-dataset.md)).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

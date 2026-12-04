@@ -175,3 +175,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 * MERRA-2 (`C1276812838-GES_DISC-*`) is **reanalysis**, served in kg m⁻² s⁻¹ (multiply the daily mean of the hourly fields by 86400 for mm/day). It is published 3-5 weeks behind real time, so the scaffold allows it 60 days before calling it stale. A fixed "last 31 days" window can therefore hold no MERRA-2 at all: verify it with `--window 60`, or define its window back from its newest day.
 * **LIS precipitation is regional.** `*-TotalPrecip_tavg` covers the LIS domain [-80.6, 36.4, -74.5, 43.0], not the globe. Say so whenever a number is quoted (CZDT meeting 2026-09-15). (live pgSTAC check 2026-11-05)
 * IMERG Late (`GPM_3IMERGDL`, ~14 h lag) is not in pgSTAC.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

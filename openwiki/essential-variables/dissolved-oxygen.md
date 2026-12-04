@@ -88,3 +88,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 ## Notes
 
 * Same domain, grid and 2025 stop as [water temperature](./water-temperature.md). (live pgSTAC check 2026-11-05)
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

@@ -131,3 +131,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 * pgSTAC MUR is stored in **K** (subtract 273.15 for °C). The anomaly is a K difference, so it needs no offset.
 * **MUR NRT 1 km (`C1996881146-POCLOUD-*`) is an archive in pgSTAC** (2025-05-02 → 2025-08-25). At the source, the product lags 1-2 days.
 * GIBS MODIS SST pictures → values from the MODIS-Aqua L3 SST V2019.0 collections in the table (regular 4/9 km grids, localized route). Apply the product's quality flag before publishing a number. **Variable names `sst`/`sst4` are not yet verified against a granule.**
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

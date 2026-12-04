@@ -107,3 +107,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 * `C3620139643-OB_CLOUD-*` has a **global collection bbox, but its items cover only the Chesapeake box** [-80.59, 36.41, -74.5, 43.01]. (live pgSTAC check 2026-11-05)
 * GIBS MODIS layers draw **L2 swaths**. The value source listed is the L3m mapped product, a different product level on a 4/9 km grid.
 * Cloudy coastal boxes: the 2026-09-22 daily frame over the Chesapeake was 0% valid for both MODIS and PACE. Use the 8-day composite. MODIS is the only sensor with a recent 8-day composite: PACE NRT has none, and PACE science lags ~8 weeks.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

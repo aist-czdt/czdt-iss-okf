@@ -31,3 +31,9 @@ From the 2026-11-06 team meeting (evidence record ER-2026-11-06-01, claims 21-23
 * Anyone can find another user's jobs by typing a batch keyword (e.g. `PACE`) in the console's batch search. MAAP calls this a bug, but it is the workaround today. Batch names carry a `CZDT-` prefix only some of the time.
 * For team visibility, the options today are that batch search or a shared operator account (another MAAP project chose an operator account). Native team visibility is a MAAP feature request. Jobs are tied to the submitter's S3 prefix, which a shared account would change.
 * MAAP has MCPs for job status and error details, but none for submitting jobs or searching the algorithm catalog. The [job runner](../agents/job-runner.md) therefore needs maap-py and a token.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

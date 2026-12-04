@@ -42,3 +42,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 ## Notes
 
 * Static; no keep-up or 31-day window. `MD_GCS_3m_NAVDm` and `gpw_v4` carry a 1970 start and no end in STAC.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

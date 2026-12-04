@@ -26,3 +26,9 @@ Item URL convention reported to CMSS: `<mmgis_host>/stac/collections/<cid>/items
 Read endpoints for verification (standard STAC API): `GET /stac/collections/{id}/items/{item_id}`.
 
 Reads need the Bearer token too (checked 2026-12-03). Without it the API answers with the MMGIS login page and HTTP 200, so a status code alone does not show that a read worked: check that the body is JSON.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

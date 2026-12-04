@@ -14,3 +14,9 @@ relations:
 # czdt-iss-preprocess-cbefs
 
 Prefer submitting CBEFS through [czdt-iss-localized-pipeline](./czdt-iss-localized-pipeline.md) with a `zarr_config_url` ending `cbefs_cfg.yaml` — that is the path the Dec-2025 commits exercised. The standalone runner uses `conda activate` (others use `source activate` / `conda run`) and forwards raw positional args, which the flag-based parser cannot consume. Plausible breakage; not reproduced.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

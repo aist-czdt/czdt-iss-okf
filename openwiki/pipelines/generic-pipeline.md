@@ -36,3 +36,9 @@ Algorithm versions pinned in code: stage `czdt-iss-ingest:main`, `CZDT_NETCDF_TO
 * Zarr→COG uses fixed dims `time/lat/lon` (no override flags here).
 * Cataloging is synchronous (same logic later extracted into [catalog job](./catalog-job.md)).
 * `JobFailedException` / exit code 5 described in PIPELINE_UPDATES.md are **not in the code** ([drift](../risks/documentation-drift.md)).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. The page is deprecated: it describes behavior that has been fixed or replaced.
+<!-- /review:generated -->

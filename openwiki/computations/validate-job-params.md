@@ -28,3 +28,9 @@ relations:
 python references/computations/validate_job_params.py --job-json job.json --algorithm czdt-iss-localized-pipeline
 ```
 Exit 0 when valid, 2 when invalid. Receipt written to stdout.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

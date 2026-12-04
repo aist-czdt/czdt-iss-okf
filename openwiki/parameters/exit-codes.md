@@ -25,3 +25,9 @@ relations:
 | 8 | localized / preprocessors | NotImplementedError |
 
 Preprocessor wrappers convert a child `localized_pipeline.py` failure to exit 7, losing the child's code — read the child's stderr in the log.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

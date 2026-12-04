@@ -88,3 +88,9 @@ Its tests check the projection against pyproj and the L4 file's own `cell_lat`/`
 4. [verify-ev-onboarded](../computations/verify-ev-onboarded.md) on `/essential-variables/soil-moisture.md`.
 
 Then change this concept's status line and `route` in `tools/ev_scaffold.py` from proposed to deployed.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-11-06; nobody has checked it.
+<!-- /review:generated -->

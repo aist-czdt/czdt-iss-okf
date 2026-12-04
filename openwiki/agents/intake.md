@@ -20,3 +20,9 @@ relations:
 
 Input: `{concept_id, granule_ur}` event or free text. Output: `IngestPlan {dataset_concept: /datasets/..., algorithm, version, draft_params, confidence, cited_concepts[]}`.
 Unknown dataset ⇒ plan type `onboarding` routed to the profiler. Must attach the select-algorithm receipt.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

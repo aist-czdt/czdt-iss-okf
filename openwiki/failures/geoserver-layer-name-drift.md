@@ -16,3 +16,9 @@ relations:
 # GeoServer layer name drift
 
 Verification: GET the reported WFS URL with `maxFeatures=1` and confirm a FeatureCollection with ≥1 feature. Serialize GeoPackage jobs (one at a time per workspace) in the job runner to avoid the concurrent diff race.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

@@ -38,3 +38,9 @@ These are tracked in evidence record ER-2026-11-06-01:
 
 * Which repo is tagged in step 2? In the meeting it was called the transformers repo, the transform pipeline and the ingest pipeline. The bundle (read from `build.sh` at `0aae10b`) says the build clones `czdt-iss-transformers@master` and does not pin a tag ([risk](../risks/unpinned-transformers.md)).
 * Where do the per-EV `zarr_config_url` YAMLs live? For now: open an existing job in the MAAP console and read its inputs.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-interviewer/claude-opus-5-5` on 2026-11-07; nobody has checked it.
+<!-- /review:generated -->

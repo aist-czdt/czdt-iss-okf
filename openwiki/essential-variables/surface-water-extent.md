@@ -105,3 +105,9 @@ Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers 
 * DSWx is **categorical** (water classes). GIBS publishes an exact rgb→class LUT, so the class can be read from the pixel colour without a float source.
 * DSWx granules are 30 m UTM COGs on MGRS tiles. The localized pipeline now converts GeoTIFF granules with `cog2zarr`, and both DSWx products are in pgSTAC as `*-WTR` collections (catalog check 2026-12-04). Large volume; subset to the AOI.
 * VIIRS 3D flood depth is RealEarth tiles. The probe's units are assumed to be decimetres. Experimental.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/ev_scaffold.py` on 2026-12-04; nobody has checked it. Check it again after 2027-01-03.
+<!-- /review:generated -->

@@ -21,3 +21,9 @@ relations:
 | CZDT_ZARR_TO_COG | create-stac | zarr (trailing /), zarr_access=stage, time/latitude/longitude, output_name, concept_id |
 
 Outputs are discovered by listing the job's S3 output prefix for `.nc/.nc4`, `.zarr` (prefix mode) or `catalog.json` (`MaapUtils.get_dps_output`).
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

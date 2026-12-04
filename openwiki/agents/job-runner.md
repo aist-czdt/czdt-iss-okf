@@ -17,3 +17,9 @@ relations:
 # Job runner
 
 Mostly deterministic tool code. The LLM is not needed for submission; keep this agent as a thin, audited tool wrapper with idempotency keys `sha256(algo_id|version|input|collection_id)`.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

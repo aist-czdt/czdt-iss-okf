@@ -20,3 +20,9 @@ relations:
 Code prints the hint itself: *"The bulk insert may fail with a ConflictError if any item already exists. Consider using the --upsert flag"*.
 Nuance: when the collection **already exists**, `upsert_collection` passes `True` for items regardless of the flag — so conflicts only occur on the create-collection path (e.g. collection deleted but items remain, or a collection POST that returned 2xx while a prior run's items exist).
 Fix: [re-run catalog with upsert](../playbooks/rerun-catalog-with-upsert.md) after human approval.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it. Its `stable` status was set by the author, not by a reviewer.
+<!-- /review:generated -->

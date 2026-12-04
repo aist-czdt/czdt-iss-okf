@@ -17,3 +17,9 @@ relations:
 * Path `/composite` hard-coded; example server in config: `floodlight.ssec.wisc.edu`.
 * Match rule: every keyword in `[area_of_interest, "."]` is a substring of the LIST filename.
 * **Download only.** The algorithm config declares `s3_bucket`, `role_arn`, `mmgis_host`, `overwrite_existing`, … but `run_ingest_from_ftp.sh` passes only `ftp_server` and `area_of_interest`; nothing is uploaded or cataloged. Treat as incomplete.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

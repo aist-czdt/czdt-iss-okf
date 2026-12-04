@@ -29,3 +29,9 @@ CZDT_STAC_TOKEN=<fetched from MAAP secret by name> \
 python references/computations/verify_stac_publication.py --catalog-json catalog.json --mmgis-host https://<host>
 ```
 The token is read from the environment and never written to the receipt.
+
+<!-- review:generated -->
+## Review state
+
+**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-opus-5` on 2026-09-14; nobody has checked it.
+<!-- /review:generated -->

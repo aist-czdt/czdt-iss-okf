@@ -22,4 +22,6 @@ Each concept carries a machine-matchable `signature` (regex over job logs), `evi
 * [COG values wrapped to 8 bits](./cog-values-wrapped-8bit.md) - Unpinned build writes values mod 256 (MUR SST). escalate (gated).
 * [Collection extent disagrees with its items](./collection-extent-mismatch.md) - Discovery misses or over-promises a layer. auto_fix (gated).
 * [Non-finite floats in a STAC record](./stac-non-finite-values.md) - inf/nan rejected by the STAC API; sanitised since 3e88ee6. auto_fix.
+* [Catalog queue starved](./catalog-queue-starved.md) - Catalog jobs queued, none started; several variables behind at once. escalate.
+* [STAC write rejected with HTTP 200](./stac-write-rejected-http-200.md) - Catalog job completes, nothing written; the submitter's token secret. escalate (gated).
 * [MAAP API timeouts from the NAT hairpin](./maap-api-timeout-nat-hairpin.md) - Fixed by the private MAAP API URL. deprecated.

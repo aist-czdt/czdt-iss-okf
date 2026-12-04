@@ -595,6 +595,22 @@
       "resource": ""
     },
     {
+      "id": "/failures/catalog-queue-starved.md",
+      "type": "Failure Mode",
+      "title": "Catalog queue starved",
+      "description": "Pipeline jobs complete but their catalog jobs sit queued, because the one DPS queue that every catalog job shares has no free worker; several variables fall behind at once.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "keep-up",
+        "queue",
+        "dps",
+        "catalog"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
       "id": "/failures/cbefs-missing-slice.md",
       "type": "Failure Mode",
       "title": "CBEFS slice missing",
@@ -804,6 +820,23 @@
         "failure",
         "catalog",
         "stac"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/stac-write-rejected-http-200.md",
+      "type": "Failure Mode",
+      "title": "STAC write rejected with HTTP 200",
+      "description": "The catalog answers an unauthorized write with HTTP 200 and a failure message in the body; the catalog job checks only the status code, so it completes and nothing is written.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "silent",
+        "catalog",
+        "stac",
+        "secrets",
+        "keep-up"
       ],
       "group": "failures",
       "resource": ""
@@ -1115,6 +1148,23 @@
       "tags": [
         "playbook",
         "routing"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/playbooks/keep-up-triage.md",
+      "type": "Playbook",
+      "title": "Triage a variable that has stopped updating",
+      "description": "The order in which to check the catalog, the upstream archive and the job history when an essential variable's keep-up collection falls behind, and which failure mode each result points to.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "keep-up",
+        "triage",
+        "stac",
+        "cmr",
+        "dps"
       ],
       "group": "playbooks",
       "resource": ""
@@ -2725,6 +2775,36 @@
       "typed": true
     },
     {
+      "source": "/failures/catalog-queue-starved.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/catalog-queue-starved.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/catalog-queue-starved.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "caused_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/catalog-queue-starved.md",
+      "target": "/playbooks/keep-up-triage.md",
+      "predicate": "detected_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/catalog-queue-starved.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
       "source": "/failures/cbefs-missing-slice.md",
       "target": "/pipelines/cbefs-preprocessing.md",
       "predicate": "affects",
@@ -2927,6 +3007,48 @@
       "target": "/steps/catalog.md",
       "predicate": "affects",
       "typed": true
+    },
+    {
+      "source": "/failures/stac-write-rejected-http-200.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-write-rejected-http-200.md",
+      "target": "/services/maap-secrets.md",
+      "predicate": "caused_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-write-rejected-http-200.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "caused_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-write-rejected-http-200.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "detected_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-write-rejected-http-200.md",
+      "target": "/playbooks/keep-up-triage.md",
+      "predicate": "detected_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-write-rejected-http-200.md",
+      "target": "/failures/silent-item-ingest-failure.md",
+      "predicate": "related_to",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-write-rejected-http-200.md",
+      "target": "/playbooks/rerun-catalog-with-upsert.md",
+      "predicate": "links_to",
+      "typed": false
     },
     {
       "source": "/formats/cog.md",
@@ -3589,6 +3711,66 @@
       "typed": false
     },
     {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/services/cmr.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/failures/catalog-queue-starved.md",
+      "predicate": "routes_to",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/failures/stac-write-rejected-http-200.md",
+      "predicate": "routes_to",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/playbooks/triage-failed-job.md",
+      "predicate": "then_runs",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/services/cmr-subscriber.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/keep-up-triage.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
       "source": "/playbooks/onboard-gibs-values.md",
       "target": "/agents/dataset-profiler.md",
       "predicate": "executed_by",
@@ -4143,6 +4325,12 @@
     {
       "source": "/system/automation-goal.md",
       "target": "/playbooks/register-algorithm-version.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/playbooks/keep-up-triage.md",
       "predicate": "links_to",
       "typed": false
     },

@@ -5,6 +5,13 @@ title: Bundle change log
 
 # Log
 
+## 2026-12-04
+
+* New playbook: [triage a variable that has stopped updating](./playbooks/keep-up-triage.md). It checks the catalog, then the upstream archive, then the job history, and routes to a failure mode. The bundle's goal names keeping variables updating, and until now no page covered it.
+* New failure modes: [catalog queue starved](./failures/catalog-queue-starved.md), from the stalls of 2026-11-20 and 2026-11-24, and [STAC write rejected with HTTP 200](./failures/stac-write-rejected-http-200.md), from 2026-09-28. The second is still live: at `9145993` the catalog job does not read the response body.
+* The three pages cite the ingest code at `9145993` and evidence records `SR-2026-11-20-01` and `SR-2026-09-28-01`. Names, account details and addresses stay in those records.
+* All three are `status: draft` with no `verified` entry, and each ends with the points a reviewer should confirm.
+
 ## 2026-12-03
 
 * The bundle moved to the team repository `czdt-iss-okf`, and the Claude Code plugin was renamed from `czdt-okf` to `czdt-iss-okf`. It now lives in `openwiki/` so OpenWiki's MCP tools can serve it, `bundle/czdt-ingest` is a link to it, and links in page bodies are relative to the page.

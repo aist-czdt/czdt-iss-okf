@@ -1482,6 +1482,43 @@
       ]
     },
     {
+      "@id": "urn:okf:czdt-ingest:/failures/catalog-queue-starved.md",
+      "@type": "FailureMode",
+      "title": "Catalog queue starved",
+      "description": "Pipeline jobs complete but their catalog jobs sit queued, because the one DPS queue that every catalog job shares has no free worker; several variables fall behind at once.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "keep-up",
+        "queue",
+        "dps",
+        "catalog"
+      ],
+      "affects": [
+        {
+          "@id": "urn:okf:czdt-ingest:/pipelines/catalog-job.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/pipelines/stac-concat.md"
+        }
+      ],
+      "caused_by": [
+        {
+          "@id": "urn:okf:czdt-ingest:/services/maap-dps.md"
+        }
+      ],
+      "detected_by": [
+        {
+          "@id": "urn:okf:czdt-ingest:/playbooks/keep-up-triage.md"
+        }
+      ],
+      "links_to": [
+        {
+          "@id": "urn:okf:czdt-ingest:/pipelines/localized-pipeline.md"
+        }
+      ]
+    },
+    {
       "@id": "urn:okf:czdt-ingest:/failures/cbefs-missing-slice.md",
       "@type": "FailureMode",
       "title": "CBEFS slice missing",
@@ -1822,6 +1859,52 @@
         },
         {
           "@id": "urn:okf:czdt-ingest:/steps/catalog.md"
+        }
+      ]
+    },
+    {
+      "@id": "urn:okf:czdt-ingest:/failures/stac-write-rejected-http-200.md",
+      "@type": "FailureMode",
+      "title": "STAC write rejected with HTTP 200",
+      "description": "The catalog answers an unauthorized write with HTTP 200 and a failure message in the body; the catalog job checks only the status code, so it completes and nothing is written.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "silent",
+        "catalog",
+        "stac",
+        "secrets",
+        "keep-up"
+      ],
+      "affects": [
+        {
+          "@id": "urn:okf:czdt-ingest:/pipelines/catalog-job.md"
+        }
+      ],
+      "caused_by": [
+        {
+          "@id": "urn:okf:czdt-ingest:/services/maap-secrets.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/services/mmgis-stac-api.md"
+        }
+      ],
+      "detected_by": [
+        {
+          "@id": "urn:okf:czdt-ingest:/computations/verify-stac-publication.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/playbooks/keep-up-triage.md"
+        }
+      ],
+      "related_to": [
+        {
+          "@id": "urn:okf:czdt-ingest:/failures/silent-item-ingest-failure.md"
+        }
+      ],
+      "links_to": [
+        {
+          "@id": "urn:okf:czdt-ingest:/playbooks/rerun-catalog-with-upsert.md"
         }
       ]
     },
@@ -2593,6 +2676,61 @@
       ]
     },
     {
+      "@id": "urn:okf:czdt-ingest:/playbooks/keep-up-triage.md",
+      "@type": "Playbook",
+      "title": "Triage a variable that has stopped updating",
+      "description": "The order in which to check the catalog, the upstream archive and the job history when an essential variable's keep-up collection falls behind, and which failure mode each result points to.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "keep-up",
+        "triage",
+        "stac",
+        "cmr",
+        "dps"
+      ],
+      "reads": [
+        {
+          "@id": "urn:okf:czdt-ingest:/services/mmgis-stac-api.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/services/cmr.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/services/maap-dps.md"
+        }
+      ],
+      "uses": [
+        {
+          "@id": "urn:okf:czdt-ingest:/computations/verify-ev-onboarded.md"
+        }
+      ],
+      "routes_to": [
+        {
+          "@id": "urn:okf:czdt-ingest:/failures/catalog-queue-starved.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/failures/stac-write-rejected-http-200.md"
+        }
+      ],
+      "then_runs": [
+        {
+          "@id": "urn:okf:czdt-ingest:/playbooks/triage-failed-job.md"
+        }
+      ],
+      "links_to": [
+        {
+          "@id": "urn:okf:czdt-ingest:/pipelines/localized-pipeline.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/services/cmr-subscriber.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/pipelines/catalog-job.md"
+        }
+      ]
+    },
+    {
       "@id": "urn:okf:czdt-ingest:/playbooks/onboard-gibs-values.md",
       "@type": "Playbook",
       "title": "Onboard the values behind a GIBS layer",
@@ -3301,6 +3439,9 @@
         },
         {
           "@id": "urn:okf:czdt-ingest:/playbooks/register-algorithm-version.md"
+        },
+        {
+          "@id": "urn:okf:czdt-ingest:/playbooks/keep-up-triage.md"
         },
         {
           "@id": "urn:okf:czdt-ingest:/computations/verify-ev-onboarded.md"

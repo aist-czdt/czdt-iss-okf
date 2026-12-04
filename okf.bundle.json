@@ -43,8 +43,8 @@
         "commit": "3e88ee6"
       },
       "stale_after": "2027-02-05T00:00:00Z",
-      "files": 132,
-      "concepts": 123,
+      "files": 135,
+      "concepts": 126,
       "types": {
         "Agent Role": 10,
         "Attested Computation": 4,
@@ -56,7 +56,7 @@
         "Decision Rule": 1,
         "Essential Variable": 13,
         "External Service": 8,
-        "Failure Mode": 16,
+        "Failure Mode": 18,
         "Layer Set": 1,
         "Log": 1,
         "Objective": 1,
@@ -64,7 +64,7 @@
         "Parameter Grammar": 1,
         "Pipeline": 11,
         "Pipeline Step": 5,
-        "Playbook": 7,
+        "Playbook": 8,
         "Reference Layer Set": 1,
         "Reference Table": 1,
         "Risk": 3,
@@ -73,7 +73,7 @@
       },
       "status": {
         "deprecated": 6,
-        "draft": 58,
+        "draft": 61,
         "stable": 42,
         "unset": 17
       },
@@ -188,7 +188,7 @@
           "keepup_window_days": 31
         }
       ],
-      "content_sha256": "22f3b94ddd6fc927b267cb96204c64c3306a4a7b9796fa1eea75bd09a1a120fb"
+      "content_sha256": "4f90d81c8083ebd2f8fe3bc14e22e610488adf2b2dd81d65cc0b21655d16f3c5"
     }
   ]
 }

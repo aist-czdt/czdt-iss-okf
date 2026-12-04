@@ -73,12 +73,12 @@
       },
       "status": {
         "deprecated": 6,
-        "draft": 61,
-        "stable": 42,
+        "draft": 60,
+        "stable": 43,
         "unset": 17
       },
-      "human_verified": 0,
-      "human_verified_share": 0.0,
+      "human_verified": 1,
+      "human_verified_share": 0.008,
       "proposed": [
         "/pipelines/ease2-preprocessing.md"
       ],
@@ -188,7 +188,7 @@
           "keepup_window_days": 31
         }
       ],
-      "content_sha256": "1e60879996f503273fdd856698c6d090768022da8f7136dece4446bebd7e97aa"
+      "content_sha256": "dd2a1e3e959ba4a527cbc3adcc3429da6303c6ccca5532e7706f7b2fcde88a85"
     }
   ]
 }

@@ -7,7 +7,9 @@ sources:
   - { title: "Keep-up stall investigations, 2026-11-20 and 2026-11-24", resource: "evidence:SR-2026-11-20-01" }
   - { title: "Catalog writes that completed without writing, 2026-09-28", resource: "evidence:SR-2026-09-28-01" }
 generated: { by: czdt-okf-author/claude-fable-5-2, at: 2026-12-04T00:00:00Z }
-status: draft
+verified:
+  - { by: "human:bsatoriu", at: 2026-12-04T00:00:00Z }
+status: stable
 relations:
   - { predicate: reads, target: /essential-variables/index.md }
   - { predicate: reads, target: /services/mmgis-stac-api.md }
@@ -36,6 +38,7 @@ If several variables fell behind at about the same time, expect a shared cause (
 
 * The catalog token in `CZDT_STAC_TOKEN`. Reads need it; see [MMGIS STAC API](../services/mmgis-stac-api.md).
 * A way to see the team's jobs on MAAP; see [MAAP DPS](../services/maap-dps.md).
+* If a team member without operator access needs to perform step 3, use the MAAP console's batch search to find the batch by name.
 
 ## Steps
 
@@ -48,7 +51,7 @@ Work through the three sources in this order. Each answer tells you whether the 
      "https://iss.czdt.smce.nasa.gov/stac/search?collections=<collection id>&sortby=-datetime&limit=1"
    ```
 
-   Note the item's datetime and the source granule it names. An HTML answer means the token is missing or wrong, not that the catalog is empty. To check every keep-up collection of one variable at once, run [verify-ev-onboarded](../computations/verify-ev-onboarded.md) and read its `current` check.
+   Note the item's datetime and the source granule it names. An HTML answer means the token is missing or wrong, not that the catalog is empty. To check every keep-up collection of one variable at once, run [verify-ev-onboarded](../computations/verify-ev-onboarded.md) and read its `current` check. That check allows each layer its `max_lag_days`, which is 7 days for most layers, so it passes a stall of a day or two on a fast source such as PACE. For those, compare the newest item's datetime with the source's normal lag yourself.
 
 2. **Check the upstream archive.** Ask CMR for the newest granules of the layer's `source_concept` over the CZDT domain:
 
@@ -79,15 +82,14 @@ State the variable and collection, the datetime of the newest catalog item, the 
 
 * PACE catalog extents can look newer than they are. Night-side granules outside the domain are sometimes cataloged, so judge PACE freshness by the last daytime pass, between about 16:00 and 19:00 UTC.
 * Step 2 works only for sources that are in CMR. Workflow outputs such as the LIS products reach the pipeline another way, and this bundle does not yet say how to check their upstream.
+* When step 2 cannot be done because the source is not in CMR, ask a CZDT operator for guidance.
 
 ## To confirm in review
 
 * Is the bounding box in step 2 the one the team uses for the CZDT domain?
-* How should a team member without operator access do step 3: the MAAP console's batch search, or something else?
-* Who is asked when step 2 cannot be done because the source is not in CMR?
 
 <!-- review:generated -->
 ## Review state
 
-**Not reviewed by a person.** Drafted by `czdt-okf-author/claude-fable-5-2` on 2026-12-04; nobody has checked it.
+**Reviewed by a person.** Reviewed by bsatoriu on 2026-12-04. Drafted by `czdt-okf-author/claude-fable-5-2` on 2026-12-04.
 <!-- /review:generated -->

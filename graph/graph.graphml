@@ -88,7 +88,7 @@
     <node id="/pipelines/localized-pipeline.md"><data key="title">Localized pipeline</data><data key="type">Pipeline</data><data key="status">stable</data></node>
     <node id="/pipelines/stac-concat.md"><data key="title">STAC concat (rolling window → SDAP)</data><data key="type">Pipeline</data><data key="status">draft</data></node>
     <node id="/playbooks/choose-pipeline.md"><data key="title">Choose the pipeline</data><data key="type">Playbook</data><data key="status">draft</data></node>
-    <node id="/playbooks/keep-up-triage.md"><data key="title">Triage a variable that has stopped updating</data><data key="type">Playbook</data><data key="status">draft</data></node>
+    <node id="/playbooks/keep-up-triage.md"><data key="title">Triage a variable that has stopped updating</data><data key="type">Playbook</data><data key="status">stable</data></node>
     <node id="/playbooks/onboard-gibs-values.md"><data key="title">Onboard the values behind a GIBS layer</data><data key="type">Playbook</data><data key="status">draft</data></node>
     <node id="/playbooks/onboard-new-dataset.md"><data key="title">Onboard a new dataset</data><data key="type">Playbook</data><data key="status">draft</data></node>
     <node id="/playbooks/register-algorithm-version.md"><data key="title">Register a new pipeline algorithm version</data><data key="type">Playbook</data><data key="status">draft</data></node>

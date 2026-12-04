@@ -2680,7 +2680,7 @@
       "@type": "Playbook",
       "title": "Triage a variable that has stopped updating",
       "description": "The order in which to check the catalog, the upstream archive and the job history when an essential variable's keep-up collection falls behind, and which failure mode each result points to.",
-      "status": "draft",
+      "status": "stable",
       "tags": [
         "playbook",
         "keep-up",

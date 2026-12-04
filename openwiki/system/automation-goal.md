@@ -18,7 +18,7 @@ This bundle holds what a person needs to know to onboard a new CZDT essential va
 ## The two jobs
 
 * **Onboarding a new essential variable.** Start from [choose the pipeline](../playbooks/choose-pipeline.md), [onboard a new dataset](../playbooks/onboard-new-dataset.md), [onboard GIBS values](../playbooks/onboard-gibs-values.md) and [register a new algorithm version](../playbooks/register-algorithm-version.md).
-* **Keeping the existing variables updating.** The [essential variables](../essential-variables/index.md) list each variable's collections and how far each trails today. [verify-ev-onboarded](../computations/verify-ev-onboarded.md) checks one variable, and [triage a failed job](../playbooks/triage-failed-job.md) and [re-run cataloging](../playbooks/rerun-catalog-with-upsert.md) cover a single job. The bundle has no playbook yet for a variable that has stopped updating.
+* **Keeping the existing variables updating.** The [essential variables](../essential-variables/index.md) list each variable's collections and how far each trails today. When a variable stops updating, start from [triage a variable that has stopped updating](../playbooks/keep-up-triage.md). [verify-ev-onboarded](../computations/verify-ev-onboarded.md) checks one variable, and [triage a failed job](../playbooks/triage-failed-job.md) and [re-run cataloging](../playbooks/rerun-catalog-with-upsert.md) cover a single job.
 
 ## What already runs without a person
 
@@ -26,7 +26,7 @@ Routine ingest is automated. The [CMR subscriber](../services/cmr-subscriber.md)
 
 ## How agents fit
 
-Agents assist; they do not replace the people who do this work. A person reviews every change to the bundle and adds `verified` to a page they have checked. No page has been reviewed yet. The [agent roles](../agents/index.md) are a design proposal and none is built.
+Agents assist; they do not replace the people who do this work. A person reviews every change to the bundle and adds `verified` to a page they have checked. Review started on 2026-12-04, and most pages are still unreviewed: each page's "Review state" section says which it is. The [agent roles](../agents/index.md) are a design proposal and none is built.
 
 <!-- review:generated -->
 ## Review state

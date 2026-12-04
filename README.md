@@ -2,7 +2,7 @@
 
 This bundle holds what a person needs to know to onboard a new CZDT essential variable and to keep the existing ones updating. Each change to the knowledge base is human reviewed, and written so agents can assist with both.
 
-**Status: unreviewed draft.** Every page was written by a model, and no page has been reviewed by a person yet (0 of 107). Pages marked `stable` were marked by the model, not by a reviewer. Treat the content as a starting point for review, not as CZDT's operating procedure.
+**Status: mostly unreviewed draft.** Every page was written by a model or a script, and a person has reviewed 1 of 110 so far. Each page ends with a "Review state" section that says whether it is one of them, and `okf.bundle.json` has the current count (`human_verified`). A page marked `stable` without a review was marked by the model, not by a reviewer. Treat the content as a starting point for review, not as CZDT's operating procedure.
 
 The bundle is in the [Open Knowledge Format](https://github.com/open-knowledge-format/open-knowledge-format): Markdown pages with a YAML header, in `openwiki/`. It covers the CZDT ISS ingest job on NASA MAAP DPS.
 
@@ -18,7 +18,7 @@ docs/
   03-format-comparison.md        OKF vs STAC, UMM, JSON-LD/RDF, Neo4j, RO-Crate, CWL, RAG, AGENTS.md…
   04-okf-vs-agent-primitives.md  OKF vs LLM Wiki, CLAUDE.md, MEMORY.md, Skills, subagents; landscape
   05-care-to-okf-mapping.md      AKD co-design (CARE) and TRUST-17 norms → bundle; interview agents
-bundle/czdt-ingest/              OKF v0.2 bundle (123 Markdown files, 107 of them knowledge pages)
+bundle/czdt-ingest/              OKF v0.2 bundle (126 Markdown files, 110 of them knowledge pages)
   index.md, log.md
   system/ pipelines/ steps/ algorithms/ parameters/ services/ libraries/
   formats/ datasets/ playbooks/ failures/ risks/ agents/ computations/

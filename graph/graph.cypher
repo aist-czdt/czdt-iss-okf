@@ -44,6 +44,7 @@ MERGE (c:Concept {id: "/essential-variables/water-clarity.md"}) SET c:EssentialV
 MERGE (c:Concept {id: "/essential-variables/water-temperature.md"}) SET c:EssentialVariable, c.title = "Water temperature (CBEFS)", c.type = "Essential Variable", c.status = "draft", c.description = "VIMS CBEFS modelled surface and bottom water temperature in Chesapeake Bay.";
 MERGE (c:Concept {id: "/essential-variables/workflow-outputs.md"}) SET c:LayerSet, c.title = "Workflow outputs", c.type = "Layer Set", c.status = "draft", c.description = "Collections written by on-demand and what-if runs (per-user ids, dated flood_prediction runs, none-/what_now- runs). Listed under their EV too; this is the cross-cut view.";
 MERGE (c:Concept {id: "/failures/bulk-insert-conflict.md"}) SET c:FailureMode, c.title = "bulk_items insert conflict", c.type = "Failure Mode", c.status = "stable", c.description = "Cataloging a brand-new collection id whose items already exist (re-run) with method=insert returns a conflict; items are not updated.";
+MERGE (c:Concept {id: "/failures/catalog-queue-starved.md"}) SET c:FailureMode, c.title = "Catalog queue starved", c.type = "Failure Mode", c.status = "draft", c.description = "Pipeline jobs complete but their catalog jobs sit queued, because the one DPS queue that every catalog job shares has no free worker; several variables fall behind at once.";
 MERGE (c:Concept {id: "/failures/cbefs-missing-slice.md"}) SET c:FailureMode, c.title = "CBEFS slice missing", c.type = "Failure Mode", c.status = "draft", c.description = "If the CBEFS preprocessor doesn't emit one of s0_1/s0_2/s19_1/s19_2, find_file returns None and subprocess gets None in argv (TypeError \u2192 exit 1), after earlier slices were already published.";
 MERGE (c:Concept {id: "/failures/cog-values-wrapped-8bit.md"}) SET c:FailureMode, c.title = "COG values wrapped to 8 bits", c.type = "Failure Mode", c.status = "draft", c.description = "An ingest image built from unpinned conda-forge packages wrote COGs holding the Zarr values modulo 256 (MUR SST Kelvin \u2192 0..51), while the job reported success.";
 MERGE (c:Concept {id: "/failures/collection-extent-mismatch.md"}) SET c:FailureMode, c.title = "Collection extent disagrees with its items", c.type = "Failure Mode", c.status = "draft", c.description = "A pgSTAC collection's spatial extent does not contain its items (or claims the globe for a regional product), so bbox-filtered discovery misses it or over-promises coverage.";
@@ -59,6 +60,7 @@ MERGE (c:Concept {id: "/failures/s3-folder-steps-none.md"}) SET c:FailureMode, c
 MERGE (c:Concept {id: "/failures/s3-href-region.md"}) SET c:FailureMode, c.title = "Region-qualified S3 href not converted", c.type = "Failure Mode", c.status = "deprecated", c.description = "Before PR";
 MERGE (c:Concept {id: "/failures/silent-item-ingest-failure.md"}) SET c:FailureMode, c.title = "Silent item ingest failure", c.type = "Failure Mode", c.status = "deprecated", c.description = "upsert_collection_items prints non-2xx responses but does not raise, so the catalog job counts the collection as ingested and exits 0.";
 MERGE (c:Concept {id: "/failures/stac-non-finite-values.md"}) SET c:FailureMode, c.title = "Non-finite floats in a STAC record", c.type = "Failure Mode", c.status = "draft", c.description = "inf/nan in a collection or item (statistics, summaries, raster:bands) made the STAC API reject the record with \"Out of range float values are not JSON compliant\"; since 3e88ee6 descriptive ones are dropped and structural ones raise StacApiError naming the path.";
+MERGE (c:Concept {id: "/failures/stac-write-rejected-http-200.md"}) SET c:FailureMode, c.title = "STAC write rejected with HTTP 200", c.type = "Failure Mode", c.status = "draft", c.description = "The catalog answers an unauthorized write with HTTP 200 and a failure message in the body; the catalog job checks only the status code, so it completes and nothing is written.";
 MERGE (c:Concept {id: "/formats/cog.md"}) SET c:DataFormat, c.title = "Cloud-Optimized GeoTIFF", c.type = "Data Format", c.status = "stable", c.description = "Tiled, overview-bearing GeoTIFF served by TiTiler; final raster deliverable, one file per variable (and time step).";
 MERGE (c:Concept {id: "/formats/geopackage.md"}) SET c:DataFormat, c.title = "GeoPackage", c.type = "Data Format", c.status = "stable", c.description = "OGC SQLite-based vector container (.gpkg); published as GeoServer layers, not STAC.";
 MERGE (c:Concept {id: "/formats/netcdf.md"}) SET c:DataFormat, c.title = "NetCDF", c.type = "Data Format", c.status = "stable", c.description = "Network Common Data Form (.nc, .nc4); primary input, expected CF-compliant with time/lat/lon coordinates unless overridden.";
@@ -81,6 +83,7 @@ MERGE (c:Concept {id: "/pipelines/lis-preprocessing.md"}) SET c:Pipeline, c.titl
 MERGE (c:Concept {id: "/pipelines/localized-pipeline.md"}) SET c:Pipeline, c.title = "Localized pipeline", c.type = "Pipeline", c.status = "stable", c.description = "Runs stage/netcdf2zarr/concat/zarr2cog in-process using czdt-iss-transformers, then submits a separate catalog DPS job.";
 MERGE (c:Concept {id: "/pipelines/stac-concat.md"}) SET c:Pipeline, c.title = "STAC concat (rolling window \u2192 SDAP)", c.type = "Pipeline", c.status = "draft", c.description = "Reads the zarr assets of one pgSTAC collection over a date window, concatenates them with the CZDT_ZARR_CONCAT PGE, and re-registers the result as an SDAP dataset \u2014 the path behind every EV's rolling time series.";
 MERGE (c:Concept {id: "/playbooks/choose-pipeline.md"}) SET c:Playbook, c.title = "Choose the pipeline", c.type = "Playbook", c.status = "draft", c.description = "Decide algorithm, script and steps for an ingest request.";
+MERGE (c:Concept {id: "/playbooks/keep-up-triage.md"}) SET c:Playbook, c.title = "Triage a variable that has stopped updating", c.type = "Playbook", c.status = "stable", c.description = "The order in which to check the catalog, the upstream archive and the job history when an essential variable's keep-up collection falls behind, and which failure mode each result points to.";
 MERGE (c:Concept {id: "/playbooks/onboard-gibs-values.md"}) SET c:Playbook, c.title = "Onboard the values behind a GIBS layer", c.type = "Playbook", c.status = "draft", c.description = "Keep the GIBS picture for fast display and ingest the float product it was drawn from into pgSTAC (Zarr + COG), so TiTiler, zarr_series and SDAP can read numbers for the same layer.";
 MERGE (c:Concept {id: "/playbooks/onboard-new-dataset.md"}) SET c:Playbook, c.title = "Onboard a new dataset", c.type = "Playbook", c.status = "draft", c.description = "Profile an unfamiliar dataset, author zarr/gridding configs and parameters, dry-run on one granule, then promote to routine ingest.";
 MERGE (c:Concept {id: "/playbooks/register-algorithm-version.md"}) SET c:Playbook, c.title = "Register a new pipeline algorithm version", c.type = "Playbook", c.status = "draft", c.description = "After a preprocessor change in czdt-iss-transformers, tag a release, bump the algorithm YAML, register it with maap-py, test one job, then hand off to the CMR subscriber owner.";
@@ -315,6 +318,11 @@ MATCH (a:Concept {id: "/essential-variables/workflow-outputs.md"}), (b:Concept {
 MATCH (a:Concept {id: "/essential-variables/workflow-outputs.md"}), (b:Concept {id: "/essential-variables/soil-moisture.md"}) MERGE (a)-[:INCLUDES]->(b);
 MATCH (a:Concept {id: "/failures/bulk-insert-conflict.md"}), (b:Concept {id: "/pipelines/catalog-job.md"}) MERGE (a)-[:AFFECTS]->(b);
 MATCH (a:Concept {id: "/failures/bulk-insert-conflict.md"}), (b:Concept {id: "/playbooks/rerun-catalog-with-upsert.md"}) MERGE (a)-[:REMEDIATED_BY]->(b);
+MATCH (a:Concept {id: "/failures/catalog-queue-starved.md"}), (b:Concept {id: "/pipelines/catalog-job.md"}) MERGE (a)-[:AFFECTS]->(b);
+MATCH (a:Concept {id: "/failures/catalog-queue-starved.md"}), (b:Concept {id: "/pipelines/stac-concat.md"}) MERGE (a)-[:AFFECTS]->(b);
+MATCH (a:Concept {id: "/failures/catalog-queue-starved.md"}), (b:Concept {id: "/services/maap-dps.md"}) MERGE (a)-[:CAUSED_BY]->(b);
+MATCH (a:Concept {id: "/failures/catalog-queue-starved.md"}), (b:Concept {id: "/playbooks/keep-up-triage.md"}) MERGE (a)-[:DETECTED_BY]->(b);
+MATCH (a:Concept {id: "/failures/catalog-queue-starved.md"}), (b:Concept {id: "/pipelines/localized-pipeline.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/failures/cbefs-missing-slice.md"}), (b:Concept {id: "/pipelines/cbefs-preprocessing.md"}) MERGE (a)-[:AFFECTS]->(b);
 MATCH (a:Concept {id: "/failures/cog-values-wrapped-8bit.md"}), (b:Concept {id: "/steps/zarr2cog.md"}) MERGE (a)-[:AFFECTS]->(b);
 MATCH (a:Concept {id: "/failures/cog-values-wrapped-8bit.md"}), (b:Concept {id: "/essential-variables/sea-surface-temperature.md"}) MERGE (a)-[:AFFECTS]->(b);
@@ -349,6 +357,13 @@ MATCH (a:Concept {id: "/failures/silent-item-ingest-failure.md"}), (b:Concept {i
 MATCH (a:Concept {id: "/failures/silent-item-ingest-failure.md"}), (b:Concept {id: "/playbooks/rerun-catalog-with-upsert.md"}) MERGE (a)-[:REMEDIATED_BY]->(b);
 MATCH (a:Concept {id: "/failures/stac-non-finite-values.md"}), (b:Concept {id: "/pipelines/catalog-job.md"}) MERGE (a)-[:AFFECTS]->(b);
 MATCH (a:Concept {id: "/failures/stac-non-finite-values.md"}), (b:Concept {id: "/steps/catalog.md"}) MERGE (a)-[:AFFECTS]->(b);
+MATCH (a:Concept {id: "/failures/stac-write-rejected-http-200.md"}), (b:Concept {id: "/pipelines/catalog-job.md"}) MERGE (a)-[:AFFECTS]->(b);
+MATCH (a:Concept {id: "/failures/stac-write-rejected-http-200.md"}), (b:Concept {id: "/services/maap-secrets.md"}) MERGE (a)-[:CAUSED_BY]->(b);
+MATCH (a:Concept {id: "/failures/stac-write-rejected-http-200.md"}), (b:Concept {id: "/services/mmgis-stac-api.md"}) MERGE (a)-[:CAUSED_BY]->(b);
+MATCH (a:Concept {id: "/failures/stac-write-rejected-http-200.md"}), (b:Concept {id: "/computations/verify-stac-publication.md"}) MERGE (a)-[:DETECTED_BY]->(b);
+MATCH (a:Concept {id: "/failures/stac-write-rejected-http-200.md"}), (b:Concept {id: "/playbooks/keep-up-triage.md"}) MERGE (a)-[:DETECTED_BY]->(b);
+MATCH (a:Concept {id: "/failures/stac-write-rejected-http-200.md"}), (b:Concept {id: "/failures/silent-item-ingest-failure.md"}) MERGE (a)-[:RELATED_TO]->(b);
+MATCH (a:Concept {id: "/failures/stac-write-rejected-http-200.md"}), (b:Concept {id: "/playbooks/rerun-catalog-with-upsert.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/formats/cog.md"}), (b:Concept {id: "/formats/stac.md"}) MERGE (a)-[:DESCRIBED_BY]->(b);
 MATCH (a:Concept {id: "/formats/geopackage.md"}), (b:Concept {id: "/services/geoserver.md"}) MERGE (a)-[:PUBLISHED_TO]->(b);
 MATCH (a:Concept {id: "/formats/netcdf.md"}), (b:Concept {id: "/formats/zarr.md"}) MERGE (a)-[:CONVERTED_TO]->(b);
@@ -459,6 +474,16 @@ MATCH (a:Concept {id: "/playbooks/choose-pipeline.md"}), (b:Concept {id: "/compu
 MATCH (a:Concept {id: "/playbooks/choose-pipeline.md"}), (b:Concept {id: "/parameters/routing-rules.md"}) MERGE (a)-[:READS]->(b);
 MATCH (a:Concept {id: "/playbooks/choose-pipeline.md"}), (b:Concept {id: "/playbooks/onboard-new-dataset.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/playbooks/choose-pipeline.md"}), (b:Concept {id: "/parameters/variable-subselection.md"}) MERGE (a)-[:LINKS_TO]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/services/mmgis-stac-api.md"}) MERGE (a)-[:READS]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/services/cmr.md"}) MERGE (a)-[:READS]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/services/maap-dps.md"}) MERGE (a)-[:READS]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/computations/verify-ev-onboarded.md"}) MERGE (a)-[:USES]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/failures/catalog-queue-starved.md"}) MERGE (a)-[:ROUTES_TO]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/failures/stac-write-rejected-http-200.md"}) MERGE (a)-[:ROUTES_TO]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/playbooks/triage-failed-job.md"}) MERGE (a)-[:THEN_RUNS]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/pipelines/localized-pipeline.md"}) MERGE (a)-[:LINKS_TO]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/services/cmr-subscriber.md"}) MERGE (a)-[:LINKS_TO]->(b);
+MATCH (a:Concept {id: "/playbooks/keep-up-triage.md"}), (b:Concept {id: "/pipelines/catalog-job.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/playbooks/onboard-gibs-values.md"}), (b:Concept {id: "/agents/dataset-profiler.md"}) MERGE (a)-[:EXECUTED_BY]->(b);
 MATCH (a:Concept {id: "/playbooks/onboard-gibs-values.md"}), (b:Concept {id: "/agents/config-author.md"}) MERGE (a)-[:EXECUTED_BY]->(b);
 MATCH (a:Concept {id: "/playbooks/onboard-gibs-values.md"}), (b:Concept {id: "/playbooks/onboard-new-dataset.md"}) MERGE (a)-[:EXTENDS]->(b);
@@ -552,6 +577,7 @@ MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/playbook
 MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/playbooks/onboard-new-dataset.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/playbooks/onboard-gibs-values.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/playbooks/register-algorithm-version.md"}) MERGE (a)-[:LINKS_TO]->(b);
+MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/playbooks/keep-up-triage.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/computations/verify-ev-onboarded.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/playbooks/triage-failed-job.md"}) MERGE (a)-[:LINKS_TO]->(b);
 MATCH (a:Concept {id: "/system/automation-goal.md"}), (b:Concept {id: "/playbooks/rerun-catalog-with-upsert.md"}) MERGE (a)-[:LINKS_TO]->(b);

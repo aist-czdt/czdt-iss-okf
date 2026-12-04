@@ -1,0 +1,20 @@
+{
+  "tag": "CMR_subscriber_ingest_C3620139643-OB_CLOUD",
+  "job_info": { "job_queue": "maap-dps-czdt-worker-8gb" },
+  "params": {
+    "granule_id": "PACE_OCI.20260901T120000.L2.OC_AOP.V3_0.nc",
+    "collection_id": "C3620139643-OB_CLOUD",
+    "s3_bucket": "example-czdt-bucket",
+    "role_arn": "arn:aws:iam::000000000000:role/example-czdt-role",
+    "cmss_logger_host": "https://cmss.example.org",
+    "mmgis_host": "https://mmgis.example.org",
+    "titiler_token_secret_name": "czdt_titiler_token",
+    "zarr_config_url": "s3://example-czdt-bucket/configs/pace_cfg.yaml",
+    "gridding_config_url": "s3://example-czdt-bucket/configs/pace_gridding.yaml",
+    "variables": "Rrs",
+    "variable_subselections": "Rrs:wavelength:443:nearest",
+    "output_extent": "-77.5,36.5,-75.5,39.8",
+    "grid_resolution": "0.01",
+    "enable_concat": "true"
+  }
+}

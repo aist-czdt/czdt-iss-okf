@@ -1,0 +1,12 @@
+{
+  "name": "czdt-iss-okf",
+  "displayName": "CZDT ingest knowledge (OKF)",
+  "version": "0.5.0",
+  "description": "Open Knowledge Format bundle for the CZDT ISS ingest on NASA MAAP DPS: pipelines, steps, parameters, failure modes, playbooks, essential variables and attested computations, as a skill an agent loads on demand.",
+  "author": { "name": "CZDT Team" },
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/aist-czdt/czdt-iss-okf",
+  "repository": "https://github.com/aist-czdt/czdt-iss-okf",
+  "keywords": ["okf", "czdt", "maap", "dps", "stac", "zarr", "cog", "essential-variables", "ingest"],
+  "skills": "./skills/"
+}

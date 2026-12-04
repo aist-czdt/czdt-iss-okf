@@ -1,0 +1,90 @@
+---
+type: Essential Variable
+title: Dissolved oxygen (CBEFS)
+description: VIMS CBEFS modelled surface and bottom dissolved oxygen in Chesapeake Bay.
+mmgis_group: Nowcast / Oxygen
+keepup_window_days: 31
+tags: [essential-variable, dissolved-oxygen]
+generated: {by: czdt-okf-author/ev_scaffold.py, at: '2026-12-04T00:00:00Z'}
+status: draft
+stale_after: '2027-01-03T00:00:00Z'
+relations:
+- {predicate: ingested_by, target: /pipelines/localized-pipeline.md}
+- {predicate: published_by, target: /pipelines/catalog-job.md}
+- {predicate: stored_as, target: /formats/zarr.md}
+- {predicate: stored_as, target: /formats/cog.md}
+- {predicate: served_by, target: /services/mmgis-stac-api.md}
+- {predicate: rolled_up_by, target: /pipelines/stac-concat.md}
+- {predicate: dataset_family, target: /datasets/cbefs-chesroms.md}
+- {predicate: verified_by, target: /computations/verify-ev-onboarded.md}
+layers:
+- id: chesroms_ECB_HR_avg-bottom-forecast-oxygen
+  kind: stac
+  role: archive
+  label: 'VIMS CBEFS : ECB_HR_avg-bottom-forecast-oxygen'
+  collection: chesroms_ECB_HR_avg-bottom-forecast-oxygen
+  stac_title: 'VIMS CBEFS : ECB_HR_avg-bottom-forecast-oxygen'
+  first: '2025-05-02'
+  last: '2025-10-01'
+  lag_days: 429
+  bbox: [-77.37, 36.55, -75.03, 39.61]
+  variable: oxygen
+  source_concept: chesroms_ECB_HR_avg-bottom-forecast
+- id: chesroms_ECB_HR_avg-bottom-nowcast-oxygen
+  kind: stac
+  role: archive
+  label: 'VIMS CBEFS : ECB_HR_avg-bottom-nowcast-oxygen'
+  collection: chesroms_ECB_HR_avg-bottom-nowcast-oxygen
+  stac_title: 'VIMS CBEFS : ECB_HR_avg-bottom-nowcast-oxygen'
+  first: '2025-05-01'
+  last: '2025-08-27'
+  lag_days: 464
+  bbox: [-77.37, 36.55, -75.03, 39.61]
+  variable: oxygen
+  source_concept: chesroms_ECB_HR_avg-bottom-nowcast
+- id: chesroms_ECB_HR_avg-surface-forecast-oxygen
+  kind: stac
+  role: archive
+  label: 'VIMS CBEFS : ECB_HR_avg-surface-forecast-oxygen'
+  collection: chesroms_ECB_HR_avg-surface-forecast-oxygen
+  stac_title: 'VIMS CBEFS : ECB_HR_avg-surface-forecast-oxygen'
+  first: '2025-05-02'
+  last: '2025-08-28'
+  lag_days: 463
+  bbox: [-77.37, 36.55, -75.03, 39.61]
+  variable: oxygen
+  source_concept: chesroms_ECB_HR_avg-surface-forecast
+- id: chesroms_ECB_HR_avg-surface-nowcast-oxygen
+  kind: stac
+  role: archive
+  label: 'VIMS CBEFS : ECB_HR_avg-surface-nowcast-oxygen'
+  collection: chesroms_ECB_HR_avg-surface-nowcast-oxygen
+  stac_title: 'VIMS CBEFS : ECB_HR_avg-surface-nowcast-oxygen'
+  first: '2025-05-01'
+  last: '2025-08-27'
+  lag_days: 464
+  bbox: [-77.37, 36.55, -75.03, 39.61]
+  variable: oxygen
+  source_concept: chesroms_ECB_HR_avg-surface-nowcast
+---
+
+# Dissolved oxygen (CBEFS)
+
+VIMS CBEFS modelled surface and bottom dissolved oxygen in Chesapeake Bay.
+
+## Layers
+
+<!-- ev:generated -->
+Snapshot 2026-12-04 from the pgSTAC catalog; picture layers are the GIBS layers listed in `tools/ev_scaffold.py`. 4 layers: 4 archive.
+
+| layer | kind | role | window | lag (d) | values / ingest route |
+|---|---|---|---|---|---|
+| `chesroms_ECB_HR_avg-bottom-forecast-oxygen`<br>VIMS CBEFS : ECB_HR_avg-bottom-forecast-oxygen | stac | archive | 2025-05-02 → 2025-10-01 | 429 | pgSTAC (COG `asset` + `zarr`) |
+| `chesroms_ECB_HR_avg-bottom-nowcast-oxygen`<br>VIMS CBEFS : ECB_HR_avg-bottom-nowcast-oxygen | stac | archive | 2025-05-01 → 2025-08-27 | 464 | pgSTAC (COG `asset` + `zarr`) |
+| `chesroms_ECB_HR_avg-surface-forecast-oxygen`<br>VIMS CBEFS : ECB_HR_avg-surface-forecast-oxygen | stac | archive | 2025-05-02 → 2025-08-28 | 463 | pgSTAC (COG `asset` + `zarr`) |
+| `chesroms_ECB_HR_avg-surface-nowcast-oxygen`<br>VIMS CBEFS : ECB_HR_avg-surface-nowcast-oxygen | stac | archive | 2025-05-01 → 2025-08-27 | 464 | pgSTAC (COG `asset` + `zarr`) |
+<!-- /ev:generated -->
+
+## Notes
+
+* Same domain, grid and 2025 stop as [water temperature](./water-temperature.md). (live pgSTAC check 2026-11-05)

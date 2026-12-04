@@ -1,0 +1,194 @@
+{
+  "manifest_version": "0.1",
+  "name": "czdt-iss-okf",
+  "maintainers": [
+    {
+      "name": "CZDT Team",
+      "org": "NASA JPL",
+      "role": "author"
+    }
+  ],
+  "verifiers": [
+    {
+      "role": "CZDT ingest maintainer",
+      "status": "not yet assigned"
+    }
+  ],
+  "license": "Apache-2.0",
+  "repository": "https://github.com/aist-czdt/czdt-iss-okf",
+  "project": "CZDT (Coastal Zone Digital Twin)",
+  "validate": "python tools/okf_validate.py bundle/<id> --strict",
+  "bundles": [
+    {
+      "id": "czdt-ingest",
+      "path": "bundle/czdt-ingest",
+      "entry": "bundle/czdt-ingest/index.md",
+      "okf_version": "0.2",
+      "title": "CZDT ISS Ingest — Knowledge Bundle",
+      "description": "What a person needs to know to onboard a new CZDT essential variable and to keep the existing ones updating, written so agents can assist with both. Covers the CZDT ISS ingest job on NASA MAAP DPS.",
+      "tags": [
+        "czdt",
+        "maap",
+        "dps",
+        "ingest",
+        "stac",
+        "cog",
+        "zarr",
+        "sdap",
+        "essential-variables",
+        "okf"
+      ],
+      "upstream": {
+        "repo": "aist-czdt/czdt-iss-ingest-job",
+        "commit": "3e88ee6"
+      },
+      "stale_after": "2027-02-05T00:00:00Z",
+      "files": 132,
+      "concepts": 123,
+      "types": {
+        "Agent Role": 10,
+        "Attested Computation": 4,
+        "Bundle Index": 1,
+        "Code Repository": 2,
+        "DPS Algorithm": 9,
+        "Data Format": 5,
+        "Dataset Family": 5,
+        "Decision Rule": 1,
+        "Essential Variable": 13,
+        "External Service": 8,
+        "Failure Mode": 16,
+        "Layer Set": 1,
+        "Log": 1,
+        "Objective": 1,
+        "Parameter Dictionary": 1,
+        "Parameter Grammar": 1,
+        "Pipeline": 11,
+        "Pipeline Step": 5,
+        "Playbook": 7,
+        "Reference Layer Set": 1,
+        "Reference Table": 1,
+        "Risk": 3,
+        "Section Index": 14,
+        "Skill": 2
+      },
+      "status": {
+        "deprecated": 6,
+        "draft": 58,
+        "stable": 42,
+        "unset": 17
+      },
+      "human_verified": 0,
+      "human_verified_share": 0.0,
+      "proposed": [
+        "/pipelines/ease2-preprocessing.md"
+      ],
+      "attested_computations": [
+        {
+          "concept": "/computations/select-algorithm.md",
+          "runtime": "python",
+          "computation": "/references/computations/select_algorithm.py",
+          "attester": "/references/attesters/attest_rerun.py"
+        },
+        {
+          "concept": "/computations/validate-job-params.md",
+          "runtime": "python",
+          "computation": "/references/computations/validate_job_params.py",
+          "attester": "/references/attesters/attest_rerun.py"
+        },
+        {
+          "concept": "/computations/verify-ev-onboarded.md",
+          "runtime": "python",
+          "computation": "/references/computations/verify_ev_onboarded.py",
+          "attester": "/references/attesters/attest_ev_receipt.py"
+        },
+        {
+          "concept": "/computations/verify-stac-publication.md",
+          "runtime": "python",
+          "computation": "/references/computations/verify_stac_publication.py",
+          "attester": "/references/attesters/attest_stac_receipt.py"
+        }
+      ],
+      "essential_variables": [
+        {
+          "concept": "/essential-variables/chlorophyll.md",
+          "title": "Chlorophyll-a",
+          "layers": 5,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/dissolved-oxygen.md",
+          "title": "Dissolved oxygen (CBEFS)",
+          "layers": 4,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/flooded-fraction.md",
+          "title": "Flooded fraction and surface water elevation (LIS)",
+          "layers": 17,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/impacted-population.md",
+          "title": "Impacted population",
+          "layers": 12,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/phytoplankton-carbon.md",
+          "title": "Phytoplankton and particulate carbon",
+          "layers": 8,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/precipitation.md",
+          "title": "Precipitation",
+          "layers": 11,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/salinity.md",
+          "title": "Salinity",
+          "layers": 8,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/sea-surface-height.md",
+          "title": "Sea surface height",
+          "layers": 4,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/sea-surface-temperature.md",
+          "title": "Sea surface temperature",
+          "layers": 7,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/soil-moisture.md",
+          "title": "Soil moisture",
+          "layers": 8,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/surface-water-extent.md",
+          "title": "Surface water extent and flood depth",
+          "layers": 5,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/water-clarity.md",
+          "title": "Water clarity",
+          "layers": 3,
+          "keepup_window_days": 31
+        },
+        {
+          "concept": "/essential-variables/water-temperature.md",
+          "title": "Water temperature (CBEFS)",
+          "layers": 4,
+          "keepup_window_days": 31
+        }
+      ],
+      "content_sha256": "22f3b94ddd6fc927b267cb96204c64c3306a4a7b9796fa1eea75bd09a1a120fb"
+    }
+  ]
+}

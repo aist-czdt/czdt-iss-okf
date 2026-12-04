@@ -1,0 +1,4240 @@
+{
+  "directed": true,
+  "multigraph": true,
+  "nodes": [
+    {
+      "id": "/agents/catalog-verifier.md",
+      "type": "Agent Role",
+      "title": "Catalog verifier",
+      "description": "Proves that every item in the parent's catalog.json is retrievable from the STAC API with matching assets, and that COGs are valid.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "verification"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/config-author.md",
+      "type": "Agent Role",
+      "title": "Config author",
+      "description": "Produces complete _job.json params (and drafts new zarr/gridding config YAML) from a plan and a dataset profile.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "generation"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/dataset-profiler.md",
+      "type": "Agent Role",
+      "title": "Dataset profiler",
+      "description": "Opens a sample granule and emits a structured profile \u2014 variables, dims, coordinate names, grid type, CRS, time encoding.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "analysis"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/intake.md",
+      "type": "Agent Role",
+      "title": "Intake agent",
+      "description": "Converts a CMR subscription event or a natural-language request into a structured ingest plan (dataset family, algorithm, draft params).",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "planning"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/interviewer.md",
+      "type": "Agent Role",
+      "title": "Interviewer",
+      "description": "Turns what CZDT experts say, in meeting transcripts or live interviews, into Interview Records and draft concepts; the knowledge curator routes them to a human for verification.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "knowledge-management",
+        "interview",
+        "care"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/job-runner.md",
+      "type": "Agent Role",
+      "title": "Job runner",
+      "description": "Deduplicates, submits DPS jobs via maap-py, and writes run records; also submits catalog-only reruns.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "execution"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/knowledge-curator.md",
+      "type": "Agent Role",
+      "title": "Knowledge curator",
+      "description": "The only writer of this bundle \u2014 drafts new failure/dataset concepts from runs, detects staleness against new commits, and routes drafts to humans for verification.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "knowledge-management"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/monitor.md",
+      "type": "Agent Role",
+      "title": "Monitor",
+      "description": "Tracks parent and child catalog jobs, CMSS events and timeouts; detects the silent-failure patterns job status hides.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "observability"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/orchestrator.md",
+      "type": "Agent Role",
+      "title": "Orchestrator",
+      "description": "Owns each ingest run's state machine, delegates to specialist agents, enforces human gates and retry budgets.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "control-plane"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/agents/triage.md",
+      "type": "Agent Role",
+      "title": "Triage agent",
+      "description": "Matches failed-run evidence against failure-mode signatures, applies remediations within budget, and escalates with an evidence pack.",
+      "status": "draft",
+      "tags": [
+        "agent",
+        "diagnosis"
+      ],
+      "group": "agents",
+      "resource": ""
+    },
+    {
+      "id": "/algorithms/czdt-ftp-ingest.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-ftp-ingest",
+      "description": "FTP ingest algorithm (version main); declares 10 inputs but its runner uses only two.",
+      "status": "draft",
+      "tags": [
+        "algorithm",
+        "staging",
+        "incomplete"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/.maap/sample-algo-configs/CZDT_ftp_ingest.yml"
+    },
+    {
+      "id": "/algorithms/czdt-iss-catalog-job.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-iss-catalog-job",
+      "description": "Catalog job algorithm; code submits version v0.1.9 while the sample config says v0.1.2. 10 GB disk.",
+      "status": "stable",
+      "tags": [
+        "algorithm",
+        "catalog"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/.maap/sample-algo-configs/czdt-iss-catalog-job.yml"
+    },
+    {
+      "id": "/algorithms/czdt-iss-ingest.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-iss-ingest",
+      "description": "DAAC granule staging algorithm (version main) \u2014 CMR search, download, upload to S3.",
+      "status": "stable",
+      "tags": [
+        "algorithm",
+        "staging"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/.maap/sample-algo-configs/CZDT_granule_ingest.yml"
+    },
+    {
+      "id": "/algorithms/czdt-iss-localized-pipeline.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-iss-localized-pipeline",
+      "description": "Registered MAAP algorithm for the localized pipeline; sample config version localized-pipeline-v0.0.12, 50 GB disk.",
+      "status": "stable",
+      "tags": [
+        "algorithm",
+        "current"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/.maap/sample-algo-configs/czdt-iss-localized-pipeline.yml"
+    },
+    {
+      "id": "/algorithms/czdt-iss-preprocess-cbefs.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-iss-preprocess-cbefs",
+      "description": "CBEFS preprocessing algorithm; its runner forwards \"$@\" instead of parsing _job.json, unlike every other runner.",
+      "status": "draft",
+      "tags": [
+        "algorithm",
+        "cbefs"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/.maap/sample-algo-configs/czdt-iss-preprocess-cbefs.yml"
+    },
+    {
+      "id": "/algorithms/czdt-iss-preprocess-gridding.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-iss-preprocess-gridding",
+      "description": "Standalone gridding algorithm (version localized-pipeline) using the gridding runner script.",
+      "status": "stable",
+      "tags": [
+        "algorithm",
+        "gridding"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/.maap/sample-algo-configs/czdt-iss-preprocess-gridding.yml"
+    },
+    {
+      "id": "/algorithms/czdt-iss-preprocess-lis.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-iss-preprocess-lis",
+      "description": "LIS preprocessing algorithm; reads _job.json and runs preprocess_lis_pipeline.py.",
+      "status": "stable",
+      "tags": [
+        "algorithm",
+        "lis"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/.maap/sample-algo-configs/czdt-iss-preprocess-lis.yml"
+    },
+    {
+      "id": "/algorithms/czdt-iss-product-ingest.md",
+      "type": "DPS Algorithm",
+      "title": "czdt-iss-product-ingest",
+      "description": "Legacy generic pipeline algorithm (version main), runs pipeline_generic.py via run_product_ingest.sh.",
+      "status": "deprecated",
+      "tags": [
+        "algorithm",
+        "legacy"
+      ],
+      "group": "algorithms",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/.maap/sample-algo-configs/czdt-iss-product-ingest.yml"
+    },
+    {
+      "id": "/algorithms/transformer-dps-algorithms.md",
+      "type": "DPS Algorithm",
+      "title": "Transformer DPS algorithms",
+      "description": "CZDT_NETCDF_TO_ZARR (master), CZDT_ZARR_CONCAT (master), CZDT_ZARR_TO_COG (create-stac) \u2014 step algorithms submitted by the generic pipeline, defined outside this repo.",
+      "status": "stable",
+      "tags": [
+        "algorithm",
+        "external",
+        "legacy"
+      ],
+      "group": "algorithms",
+      "resource": ""
+    },
+    {
+      "id": "/computations/select-algorithm.md",
+      "type": "Attested Computation",
+      "title": "select-algorithm",
+      "description": "Deterministically compute input_type, executed script and default steps from params, mirroring run-localized-pipeline.sh and ConfigUtils.",
+      "status": "draft",
+      "tags": [
+        "computation",
+        "routing"
+      ],
+      "group": "computations",
+      "resource": ""
+    },
+    {
+      "id": "/computations/validate-job-params.md",
+      "type": "Attested Computation",
+      "title": "validate-job-params",
+      "description": "Validate a _job.json params object for a target algorithm; returns errors (block submission) and warnings (known silent-failure traps).",
+      "status": "draft",
+      "tags": [
+        "computation",
+        "validation"
+      ],
+      "group": "computations",
+      "resource": ""
+    },
+    {
+      "id": "/computations/verify-ev-onboarded.md",
+      "type": "Attested Computation",
+      "title": "verify-ev-onboarded",
+      "description": "For each keep-up pgSTAC collection of one essential variable, prove it exists, is current, holds the rolling window, has a consistent extent, carries COG + zarr assets and draws through TiTiler; optionally that SDAP lists it.",
+      "status": "draft",
+      "tags": [
+        "computation",
+        "verification",
+        "essential-variable",
+        "stac",
+        "titiler",
+        "sdap"
+      ],
+      "group": "computations",
+      "resource": ""
+    },
+    {
+      "id": "/computations/verify-stac-publication.md",
+      "type": "Attested Computation",
+      "title": "verify-stac-publication",
+      "description": "For every item in a catalog.json, GET it from the STAC API and compare asset hrefs (after s3:// normalisation); ok only if none missing or mismatched.",
+      "status": "draft",
+      "tags": [
+        "computation",
+        "verification",
+        "stac"
+      ],
+      "group": "computations",
+      "resource": ""
+    },
+    {
+      "id": "/datasets/cbefs-chesroms.md",
+      "type": "Dataset Family",
+      "title": "CBEFS / ChesROMS ECB HR",
+      "description": "Chesapeake Bay Environmental Forecast System (ROMS, curvilinear) averages; variables oxygen, salt, temp; published as 4 collections.",
+      "status": "draft",
+      "tags": [
+        "dataset",
+        "ocean",
+        "model",
+        "chesapeake"
+      ],
+      "group": "datasets",
+      "resource": ""
+    },
+    {
+      "id": "/datasets/lis.md",
+      "type": "Dataset Family",
+      "title": "LIS",
+      "description": "NASA Land Information System model output; needs coordinate/variable restructuring before CF\u2192Zarr.",
+      "status": "draft",
+      "tags": [
+        "dataset",
+        "land",
+        "model"
+      ],
+      "group": "datasets",
+      "resource": ""
+    },
+    {
+      "id": "/datasets/ob-cloud-c3620139643.md",
+      "type": "Dataset Family",
+      "title": "OB_CLOUD C3620139643",
+      "description": "CMR collection C3620139643-OB_CLOUD (Ocean Biology DAAC cloud provider) observed in the committed catalog-job triage log of 2025-12-09.",
+      "status": "draft",
+      "tags": [
+        "dataset",
+        "ocean-biology",
+        "pace"
+      ],
+      "group": "datasets",
+      "resource": "https://cmr.earthdata.nasa.gov/search/concepts/C3620139643-OB_CLOUD.html"
+    },
+    {
+      "id": "/datasets/pace-swot-gridding.md",
+      "type": "Dataset Family",
+      "title": "PACE / SWOT swath gridding",
+      "description": "Level-2 swath products from PACE (ocean color) and SWOT (altimetry) resampled to a fixed grid before COG generation.",
+      "status": "draft",
+      "tags": [
+        "dataset",
+        "swath",
+        "ocean"
+      ],
+      "group": "datasets",
+      "resource": ""
+    },
+    {
+      "id": "/datasets/smap-nisar-ease2.md",
+      "type": "Dataset Family",
+      "title": "SMAP / NISAR soil moisture (EASE-2)",
+      "description": "NSIDC SMAP L2/L3/L4, SMAP/Sentinel-1 and ASF NISAR L3 soil moisture; HDF5 on EASE-Grid 2.0, so they need the (proposed) EASE-2 preprocessor before CF\u2192Zarr.",
+      "status": "draft",
+      "tags": [
+        "dataset",
+        "land",
+        "soil-moisture",
+        "smap",
+        "nisar",
+        "ease2"
+      ],
+      "group": "datasets",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/chlorophyll.md",
+      "type": "Essential Variable",
+      "title": "Chlorophyll-a",
+      "description": "Chlorophyll-a concentration: PACE OCI in pgSTAC, and MODIS-Aqua/Terra and PACE OCI pictures on GIBS.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "chlorophyll"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/dissolved-oxygen.md",
+      "type": "Essential Variable",
+      "title": "Dissolved oxygen (CBEFS)",
+      "description": "VIMS CBEFS modelled surface and bottom dissolved oxygen in Chesapeake Bay.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "dissolved-oxygen"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/flooded-fraction.md",
+      "type": "Essential Variable",
+      "title": "Flooded fraction and surface water elevation (LIS)",
+      "description": "LIS flood forecasts: flooded fraction and surface water elevation, operational daily runs and what-if runs.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "flooded-fraction"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/impacted-population.md",
+      "type": "Essential Variable",
+      "title": "Impacted population",
+      "description": "Population (GPW v4) in LIS-flooded cells, per run.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "impacted-population"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/phytoplankton-carbon.md",
+      "type": "Essential Variable",
+      "title": "Phytoplankton and particulate carbon",
+      "description": "PACE OCI phytoplankton carbon and particulate organic carbon; VIMS CBEFS modelled phytoplankton.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "phytoplankton-carbon"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/precipitation.md",
+      "type": "Essential Variable",
+      "title": "Precipitation",
+      "description": "MERRA-2 hourly precipitation (total, bias-corrected, convective) and LIS total precipitation.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "precipitation"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/reference-layers.md",
+      "type": "Reference Layer Set",
+      "title": "Reference layers",
+      "description": "Static context: Maryland 3 m DEM and Gridded Population of the World v4. No time axis, no keep-up.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "reference-layers"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/salinity.md",
+      "type": "Essential Variable",
+      "title": "Salinity",
+      "description": "VIMS CBEFS modelled estuary salinity in pgSTAC, and SMAP sea surface salinity (JPL CAP, RSS) pictures on GIBS.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "salinity"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/sea-surface-height.md",
+      "type": "Essential Variable",
+      "title": "Sea surface height",
+      "description": "SWOT KaRIn L2 low-rate sea surface height and its anomaly.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "sea-surface-height"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/sea-surface-temperature.md",
+      "type": "Essential Variable",
+      "title": "Sea surface temperature",
+      "description": "Skin/foundation SST from MUR L4 (gap-free) in pgSTAC, and MODIS-Aqua L3 pictures on GIBS.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "sea-surface-temperature"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/soil-moisture.md",
+      "type": "Essential Variable",
+      "title": "Soil moisture",
+      "description": "LIS modelled soil moisture in pgSTAC, and SMAP L3/L4 soil moisture pictures on GIBS.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "soil-moisture"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/surface-water-extent.md",
+      "type": "Essential Variable",
+      "title": "Surface water extent and flood depth",
+      "description": "Observed inundation: OPERA DSWx (HLS, Sentinel-1) and VIIRS 3D flood depth.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "surface-water-extent"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/water-clarity.md",
+      "type": "Essential Variable",
+      "title": "Water clarity",
+      "description": "Diffuse attenuation Kd(490) and absorption at 490 nm.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "water-clarity"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/water-temperature.md",
+      "type": "Essential Variable",
+      "title": "Water temperature (CBEFS)",
+      "description": "VIMS CBEFS modelled surface and bottom water temperature in Chesapeake Bay.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "water-temperature"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/essential-variables/workflow-outputs.md",
+      "type": "Layer Set",
+      "title": "Workflow outputs",
+      "description": "Collections written by on-demand and what-if runs (per-user ids, dated flood_prediction runs, none-/what_now- runs). Listed under their EV too; this is the cross-cut view.",
+      "status": "draft",
+      "tags": [
+        "essential-variable",
+        "workflow-output",
+        "what-if"
+      ],
+      "group": "essential-variables",
+      "resource": ""
+    },
+    {
+      "id": "/failures/bulk-insert-conflict.md",
+      "type": "Failure Mode",
+      "title": "bulk_items insert conflict",
+      "description": "Cataloging a brand-new collection id whose items already exist (re-run) with method=insert returns a conflict; items are not updated.",
+      "status": "stable",
+      "tags": [
+        "failure",
+        "catalog",
+        "stac"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/cbefs-missing-slice.md",
+      "type": "Failure Mode",
+      "title": "CBEFS slice missing",
+      "description": "If the CBEFS preprocessor doesn't emit one of s0_1/s0_2/s19_1/s19_2, find_file returns None and subprocess gets None in argv (TypeError \u2192 exit 1), after earlier slices were already published.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "cbefs",
+        "partial",
+        "code-read"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/cog-values-wrapped-8bit.md",
+      "type": "Failure Mode",
+      "title": "COG values wrapped to 8 bits",
+      "description": "An ingest image built from unpinned conda-forge packages wrote COGs holding the Zarr values modulo 256 (MUR SST Kelvin \u2192 0..51), while the job reported success.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "zarr2cog",
+        "build",
+        "data-quality"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/collection-extent-mismatch.md",
+      "type": "Failure Mode",
+      "title": "Collection extent disagrees with its items",
+      "description": "A pgSTAC collection's spatial extent does not contain its items (or claims the globe for a regional product), so bbox-filtered discovery misses it or over-promises coverage.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "stac",
+        "discovery"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/enable-concat-ignored.md",
+      "type": "Failure Mode",
+      "title": "enable_concat ignored with default steps",
+      "description": "With steps=all, get_enabled_steps never includes concat, so enable_concat=true silently does nothing.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "silent",
+        "code-read"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/failed-dps-status-not-detected.md",
+      "type": "Failure Mode",
+      "title": "Failed DPS step not detected by generic pipeline",
+      "description": "pipeline_generic.wait_for_completion returns normally for any status other than deleted/accepted/running, so a failed step is treated as complete and the next step fails later with a misleading \"no files found\".",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "legacy",
+        "code-read"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/failed-parent-retried-48h.md",
+      "type": "Failure Mode",
+      "title": "Failed parent job retried for 48 h by catalog job",
+      "description": "When the parent job ends failed/deleted/revoked, the catalog job keeps polling until max_wait_time instead of exiting, holding a worker slot.",
+      "status": "deprecated",
+      "tags": [
+        "failure",
+        "catalog",
+        "code-read"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/geoserver-layer-name-drift.md",
+      "type": "Failure Mode",
+      "title": "GeoServer layer name drift",
+      "description": "Layer auto-publish detection relies on sleeps and before/after diffs; on slow servers or concurrent uploads the wrong layer is renamed or success is assumed.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "geoserver",
+        "race",
+        "code-read"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/maap-api-connection-refused.md",
+      "type": "Failure Mode",
+      "title": "MAAP API connection refused",
+      "description": "MAAP client initialisation fails with HTTPSConnectionPool(host='api.maap-project.org') \u2026 Connection refused, killing the job before any work.",
+      "status": "stable",
+      "tags": [
+        "failure",
+        "transient",
+        "maap"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/maap-api-timeout-nat-hairpin.md",
+      "type": "Failure Mode",
+      "title": "MAAP API timeouts from the NAT hairpin",
+      "description": "DPS workers called the public MAAP API URL, hairpinning through the NAT and overloading it, so jobs saw MAAP API timeouts; fixed by pointing workers at the private MAAP API URL.",
+      "status": "deprecated",
+      "tags": [
+        "failure",
+        "infrastructure",
+        "maap",
+        "fixed",
+        "interview-harvest"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/maap-py-uninstalled.md",
+      "type": "Failure Mode",
+      "title": "maap-py uninstalled by conda during build",
+      "description": "conda env update for czdt-iss-transformers removes or upgrades maap-py, producing ImportError for maap.maap or API mismatches with maap-py>=5.",
+      "status": "stable",
+      "tags": [
+        "failure",
+        "build",
+        "environment"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/no-catalog-json.md",
+      "type": "Failure Mode",
+      "title": "No catalog.json in parent outputs",
+      "description": "Catalog job (or generic pipeline) finds no catalog.json because zarr2cog produced no COGs or wrote elsewhere.",
+      "status": "stable",
+      "tags": [
+        "failure",
+        "catalog",
+        "transform"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/s3-folder-steps-none.md",
+      "type": "Failure Mode",
+      "title": "S3 folder input crashes localized pipeline",
+      "description": "input_s3 ending in \"/\" is detected as s3_folder, get_enabled_steps returns None, and `'stage' in None` raises TypeError (exit 1).",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "code-read"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/s3-href-region.md",
+      "type": "Failure Mode",
+      "title": "Region-qualified S3 href not converted",
+      "description": "Before PR",
+      "status": "deprecated",
+      "tags": [
+        "failure",
+        "fixed"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/silent-item-ingest-failure.md",
+      "type": "Failure Mode",
+      "title": "Silent item ingest failure",
+      "description": "upsert_collection_items prints non-2xx responses but does not raise, so the catalog job counts the collection as ingested and exits 0.",
+      "status": "deprecated",
+      "tags": [
+        "failure",
+        "silent",
+        "catalog",
+        "code-read"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/failures/stac-non-finite-values.md",
+      "type": "Failure Mode",
+      "title": "Non-finite floats in a STAC record",
+      "description": "inf/nan in a collection or item (statistics, summaries, raster:bands) made the STAC API reject the record with \"Out of range float values are not JSON compliant\"; since 3e88ee6 descriptive ones are dropped and structural ones raise StacApiError naming the path.",
+      "status": "draft",
+      "tags": [
+        "failure",
+        "catalog",
+        "stac"
+      ],
+      "group": "failures",
+      "resource": ""
+    },
+    {
+      "id": "/formats/cog.md",
+      "type": "Data Format",
+      "title": "Cloud-Optimized GeoTIFF",
+      "description": "Tiled, overview-bearing GeoTIFF served by TiTiler; final raster deliverable, one file per variable (and time step).",
+      "status": "stable",
+      "tags": [
+        "format",
+        "output",
+        "raster"
+      ],
+      "group": "formats",
+      "resource": ""
+    },
+    {
+      "id": "/formats/geopackage.md",
+      "type": "Data Format",
+      "title": "GeoPackage",
+      "description": "OGC SQLite-based vector container (.gpkg); published as GeoServer layers, not STAC.",
+      "status": "stable",
+      "tags": [
+        "format",
+        "input",
+        "vector"
+      ],
+      "group": "formats",
+      "resource": ""
+    },
+    {
+      "id": "/formats/netcdf.md",
+      "type": "Data Format",
+      "title": "NetCDF",
+      "description": "Network Common Data Form (.nc, .nc4); primary input, expected CF-compliant with time/lat/lon coordinates unless overridden.",
+      "status": "stable",
+      "tags": [
+        "format",
+        "input",
+        "raster"
+      ],
+      "group": "formats",
+      "resource": ""
+    },
+    {
+      "id": "/formats/stac.md",
+      "type": "Data Format",
+      "title": "STAC",
+      "description": "SpatioTemporal Asset Catalog 1.0 \u2014 catalog.json \u2192 collections \u2192 items with assets (COG, Zarr); the discovery metadata for CZDT products.",
+      "status": "stable",
+      "tags": [
+        "format",
+        "metadata",
+        "output"
+      ],
+      "group": "formats",
+      "resource": "https://stacspec.org"
+    },
+    {
+      "id": "/formats/zarr.md",
+      "type": "Data Format",
+      "title": "Zarr",
+      "description": "Chunked, cloud-native N-D array store; intermediate product and accepted input (s3://\u2026/*.zarr). Gridding can emit Zarr v2 or v3.",
+      "status": "stable",
+      "tags": [
+        "format",
+        "intermediate",
+        "raster"
+      ],
+      "group": "formats",
+      "resource": ""
+    },
+    {
+      "id": "/libraries/czdt-iss-transformers.md",
+      "type": "Code Repository",
+      "title": "czdt-iss-transformers",
+      "description": "Sibling repo with the actual data transforms \u2014 cf2zarr, zarr_concat, zarr2cog, and LIS/CBEFS/gridding preprocessors; cloned from master at build time.",
+      "status": "draft",
+      "tags": [
+        "repository",
+        "dependency",
+        "transforms"
+      ],
+      "group": "libraries",
+      "resource": "https://github.com/aist-czdt/czdt-iss-transformers"
+    },
+    {
+      "id": "/parameters/exit-codes.md",
+      "type": "Reference Table",
+      "title": "Exit codes",
+      "description": "Process exit codes emitted by the ingest scripts and what they mean.",
+      "status": "stable",
+      "tags": [
+        "errors",
+        "reference"
+      ],
+      "group": "parameters",
+      "resource": ""
+    },
+    {
+      "id": "/parameters/job-parameters.md",
+      "type": "Parameter Dictionary",
+      "title": "Job parameter dictionary",
+      "description": "Canonical list of _job.json params \u2192 CLI flags with defaults, requiredness, and which algorithms accept them.",
+      "status": "stable",
+      "tags": [
+        "parameters",
+        "schema"
+      ],
+      "group": "parameters",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/common_utils.py"
+    },
+    {
+      "id": "/parameters/routing-rules.md",
+      "type": "Decision Rule",
+      "title": "Routing rules",
+      "description": "How input parameters decide input_type and which Python script actually runs.",
+      "status": "stable",
+      "tags": [
+        "routing",
+        "rules"
+      ],
+      "group": "parameters",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/.maap/localized-pipeline/run-localized-pipeline.sh"
+    },
+    {
+      "id": "/parameters/variable-subselection.md",
+      "type": "Parameter Grammar",
+      "title": "Variable subselection",
+      "description": "Grammar of --variable-subselections and the derived variable names that replace --variables.",
+      "status": "stable",
+      "tags": [
+        "parameters",
+        "gridding"
+      ],
+      "group": "parameters",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/preprocess_gridding_pipeline.py"
+    },
+    {
+      "id": "/pipelines/catalog-job.md",
+      "type": "Pipeline",
+      "title": "Catalog job",
+      "description": "Separate DPS job that waits for a parent job to finish, fetches its catalog.json, normalises asset hrefs to s3:// URIs, upserts collections/items to the MMGIS STAC API, and notifies CMSS.",
+      "status": "stable",
+      "tags": [
+        "pipeline",
+        "catalog",
+        "stac"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/catalog_job.py"
+    },
+    {
+      "id": "/pipelines/cbefs-preprocessing.md",
+      "type": "Pipeline",
+      "title": "CBEFS preprocessing pipeline",
+      "description": "Regrids Chesapeake Bay Environmental Forecast System output to WGS84, splits it into surface/bottom \u00d7 nowcast/forecast files, and runs the localized pipeline four times with fixed collection ids.",
+      "status": "stable",
+      "tags": [
+        "pipeline",
+        "preprocessor",
+        "cbefs"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/preprocess_cbefs_pipeline.py"
+    },
+    {
+      "id": "/pipelines/daac-staging.md",
+      "type": "Pipeline",
+      "title": "DAAC staging",
+      "description": "Searches CMR (cmr.earthdata.nasa.gov) for a granule by readable name within a collection, downloads its first OnlineAccessURL via maap-py, and (standalone) uploads to S3 under <prefix>/<collection>/<file>.",
+      "status": "stable",
+      "tags": [
+        "pipeline",
+        "staging",
+        "cmr"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/stage_from_daac.py"
+    },
+    {
+      "id": "/pipelines/ease2-preprocessing.md",
+      "type": "Pipeline",
+      "title": "EASE-2 preprocessing pipeline (proposed)",
+      "description": "PROPOSED, not deployed. Converts SMAP and NISAR soil-moisture HDF5 on the EASE-Grid 2.0 (EPSG:6933) into CF NetCDF on a regular lat/lon grid clipped to the AOI, then runs the localized pipeline, as LIS and CBEFS preprocessing do.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "preprocessor",
+        "ease2",
+        "smap",
+        "nisar",
+        "soil-moisture",
+        "proposed"
+      ],
+      "group": "pipelines",
+      "resource": "evidence:SR-2026-11-06-01"
+    },
+    {
+      "id": "/pipelines/ftp-staging.md",
+      "type": "Pipeline",
+      "title": "FTP staging",
+      "description": "Logs in anonymously to an FTP server, lists /composite, downloads files whose names contain the area-of-interest keyword.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "staging",
+        "ftp"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/src/stage_from_ftp.py"
+    },
+    {
+      "id": "/pipelines/generic-pipeline.md",
+      "type": "Pipeline",
+      "title": "Generic (DPS-chained) pipeline",
+      "description": "Legacy orchestrator that submits one DPS job per step and waits on each; also the original GeoPackage\u2192GeoServer path.",
+      "status": "deprecated",
+      "tags": [
+        "pipeline",
+        "legacy"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/pipeline_generic.py"
+    },
+    {
+      "id": "/pipelines/geopackage-publish.md",
+      "type": "Pipeline",
+      "title": "GeoPackage publish to GeoServer",
+      "description": "Downloads a .gpkg from S3, creates a GeoPackage datastore in GeoServer workspace czdt, renames the auto-published layer to the file stem, and reports WFS GetFeature URLs to CMSS.",
+      "status": "stable",
+      "tags": [
+        "pipeline",
+        "vector",
+        "geoserver",
+        "wfs"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/src/geoserver_ingest.py"
+    },
+    {
+      "id": "/pipelines/gridding-preprocessing.md",
+      "type": "Pipeline",
+      "title": "Gridding preprocessing pipeline",
+      "description": "Resamples one or more swath scenes (PACE, SWOT) to a fixed lat/lon grid with optional variable subselection, then runs the localized pipeline.",
+      "status": "stable",
+      "tags": [
+        "pipeline",
+        "preprocessor",
+        "gridding",
+        "pace",
+        "swot"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/preprocess_gridding_pipeline.py"
+    },
+    {
+      "id": "/pipelines/lis-preprocessing.md",
+      "type": "Pipeline",
+      "title": "LIS preprocessing pipeline",
+      "description": "Downloads a raw LIS NetCDF from S3, restructures coordinates/variables with the LIS preprocessor, then runs the localized pipeline in a subprocess.",
+      "status": "stable",
+      "tags": [
+        "pipeline",
+        "preprocessor",
+        "lis"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/preprocess_lis_pipeline.py"
+    },
+    {
+      "id": "/pipelines/localized-pipeline.md",
+      "type": "Pipeline",
+      "title": "Localized pipeline",
+      "description": "Runs stage/netcdf2zarr/concat/zarr2cog in-process using czdt-iss-transformers, then submits a separate catalog DPS job.",
+      "status": "stable",
+      "tags": [
+        "pipeline",
+        "current"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/0aae10b/src/localized_pipeline.py"
+    },
+    {
+      "id": "/pipelines/stac-concat.md",
+      "type": "Pipeline",
+      "title": "STAC concat (rolling window \u2192 SDAP)",
+      "description": "Reads the zarr assets of one pgSTAC collection over a date window, concatenates them with the CZDT_ZARR_CONCAT PGE, and re-registers the result as an SDAP dataset \u2014 the path behind every EV's rolling time series.",
+      "status": "draft",
+      "tags": [
+        "pipeline",
+        "sdap",
+        "zarr",
+        "concat",
+        "keep-up",
+        "code-read"
+      ],
+      "group": "pipelines",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/blob/9145993/src/stac_cat.py"
+    },
+    {
+      "id": "/playbooks/choose-pipeline.md",
+      "type": "Playbook",
+      "title": "Choose the pipeline",
+      "description": "Decide algorithm, script and steps for an ingest request.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "routing"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/playbooks/onboard-gibs-values.md",
+      "type": "Playbook",
+      "title": "Onboard the values behind a GIBS layer",
+      "description": "Keep the GIBS picture for fast display and ingest the float product it was drawn from into pgSTAC (Zarr + COG), so TiTiler, zarr_series and SDAP can read numbers for the same layer.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "onboarding",
+        "gibs",
+        "essential-variable"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/playbooks/onboard-new-dataset.md",
+      "type": "Playbook",
+      "title": "Onboard a new dataset",
+      "description": "Profile an unfamiliar dataset, author zarr/gridding configs and parameters, dry-run on one granule, then promote to routine ingest.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "onboarding"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/playbooks/register-algorithm-version.md",
+      "type": "Playbook",
+      "title": "Register a new pipeline algorithm version",
+      "description": "After a preprocessor change in czdt-iss-transformers, tag a release, bump the algorithm YAML, register it with maap-py, test one job, then hand off to the CMR subscriber owner.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "onboarding",
+        "maap",
+        "registration",
+        "interview-harvest"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/playbooks/rerun-catalog-with-upsert.md",
+      "type": "Playbook",
+      "title": "Re-run cataloging with upsert",
+      "description": "Recover when items were produced but bulk insert conflicted or partially failed, by submitting only the catalog job against the original parent.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "catalog",
+        "recovery"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/playbooks/submit-ingest-job.md",
+      "type": "Playbook",
+      "title": "Submit an ingest job",
+      "description": "Validate parameters, submit to MAAP DPS, and create a run record linking parent and catalog jobs.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "submission"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/playbooks/triage-failed-job.md",
+      "type": "Playbook",
+      "title": "Triage a failed job",
+      "description": "Classify a failed or suspicious run against known failure modes and remediate, retry, or escalate.",
+      "status": "draft",
+      "tags": [
+        "playbook",
+        "triage"
+      ],
+      "group": "playbooks",
+      "resource": ""
+    },
+    {
+      "id": "/references/skills/run-python-computation.md",
+      "type": "Skill",
+      "title": "Run a python attested computation",
+      "description": "How an agent executes a python computation from this bundle and records its receipt.",
+      "status": "stable",
+      "tags": [
+        "skill",
+        "executor"
+      ],
+      "group": "references",
+      "resource": ""
+    },
+    {
+      "id": "/references/skills/submit-dps-job.md",
+      "type": "Skill",
+      "title": "Submit a MAAP DPS job",
+      "description": "Minimal maap-py (<5) submission snippet used by the job runner.",
+      "status": "stable",
+      "tags": [
+        "skill",
+        "maap"
+      ],
+      "group": "references",
+      "resource": ""
+    },
+    {
+      "id": "/risks/documentation-drift.md",
+      "type": "Risk",
+      "title": "Documentation drift",
+      "description": "README.md, CLAUDE.md and PIPELINE_UPDATES.md describe scripts, exceptions and exit codes that are not in the repository; agents grounded on those docs will hallucinate commands.",
+      "status": "stable",
+      "tags": [
+        "risk",
+        "documentation"
+      ],
+      "group": "risks",
+      "resource": ""
+    },
+    {
+      "id": "/risks/hardcoded-endpoints.md",
+      "type": "Risk",
+      "title": "Hard-coded endpoints and versions",
+      "description": "Service hosts, buckets, queues and dependent algorithm versions are literals in code, so environment changes require code edits and rebuilds.",
+      "status": "stable",
+      "tags": [
+        "risk",
+        "configuration"
+      ],
+      "group": "risks",
+      "resource": ""
+    },
+    {
+      "id": "/risks/unpinned-transformers.md",
+      "type": "Risk",
+      "title": "Unpinned transformers dependency",
+      "description": "build.sh clones czdt-iss-transformers master with --depth 1, so identical algorithm versions can differ in behaviour depending on build time.",
+      "status": "stable",
+      "tags": [
+        "risk",
+        "reproducibility"
+      ],
+      "group": "risks",
+      "resource": ""
+    },
+    {
+      "id": "/services/aws-s3.md",
+      "type": "External Service",
+      "title": "AWS S3",
+      "description": "Storage for inputs, zarr/gridding configs, DPS outputs (maap-ops-workspace) and target buckets; region auto-detected per bucket.",
+      "status": "stable",
+      "tags": [
+        "service",
+        "storage",
+        "aws"
+      ],
+      "group": "services",
+      "resource": ""
+    },
+    {
+      "id": "/services/cmr-subscriber.md",
+      "type": "External Service",
+      "title": "CMR subscriber (Lambda listeners)",
+      "description": "AWS Lambda functions, one per subscribed collection, that listen for newly published CMR granules and submit localized-pipeline jobs; the trigger for keep-up ingest. CMR sources only.",
+      "status": "draft",
+      "tags": [
+        "service",
+        "trigger",
+        "keep-up",
+        "cmr",
+        "lambda",
+        "interview-harvest"
+      ],
+      "group": "services",
+      "resource": ""
+    },
+    {
+      "id": "/services/cmr.md",
+      "type": "External Service",
+      "title": "NASA CMR",
+      "description": "Common Metadata Repository at cmr.earthdata.nasa.gov, used (via maap-py) to resolve granule readable names to download URLs.",
+      "status": "stable",
+      "tags": [
+        "service",
+        "metadata"
+      ],
+      "group": "services",
+      "resource": "https://cmr.earthdata.nasa.gov"
+    },
+    {
+      "id": "/services/cmss-logger.md",
+      "type": "External Service",
+      "title": "CMSS logger",
+      "description": "CZDT message service receiving pipeline log lines (POST /log) and product-available events (POST /product).",
+      "status": "stable",
+      "tags": [
+        "service",
+        "events",
+        "logging"
+      ],
+      "group": "services",
+      "resource": ""
+    },
+    {
+      "id": "/services/geoserver.md",
+      "type": "External Service",
+      "title": "GeoServer",
+      "description": "GeoServer instance hosting CZDT vector layers in workspace czdt, managed via geoserver-rest 2.9.1.",
+      "status": "stable",
+      "tags": [
+        "service",
+        "vector",
+        "ogc"
+      ],
+      "group": "services",
+      "resource": ""
+    },
+    {
+      "id": "/services/maap-dps.md",
+      "type": "External Service",
+      "title": "MAAP DPS",
+      "description": "NASA MAAP Data Processing System \u2014 runs registered algorithms on queue workers; accessed with maap-py (<5).",
+      "status": "stable",
+      "tags": [
+        "service",
+        "compute",
+        "maap"
+      ],
+      "group": "services",
+      "resource": "https://api.maap-project.org"
+    },
+    {
+      "id": "/services/maap-secrets.md",
+      "type": "External Service",
+      "title": "MAAP secrets",
+      "description": "MAAP user secrets store; holds the STAC API token and GeoServer password.",
+      "status": "stable",
+      "tags": [
+        "service",
+        "secrets"
+      ],
+      "group": "services",
+      "resource": ""
+    },
+    {
+      "id": "/services/mmgis-stac-api.md",
+      "type": "External Service",
+      "title": "MMGIS STAC API",
+      "description": "CZDT's STAC API behind MMGIS; target of collection upserts and bulk item inserts.",
+      "status": "stable",
+      "tags": [
+        "service",
+        "stac",
+        "catalog"
+      ],
+      "group": "services",
+      "resource": ""
+    },
+    {
+      "id": "/steps/catalog.md",
+      "type": "Pipeline Step",
+      "title": "catalog",
+      "description": "Publish the zarr2cog catalog.json to the MMGIS STAC API and send CMSS product-available notifications.",
+      "status": "stable",
+      "tags": [
+        "step",
+        "publish"
+      ],
+      "group": "steps",
+      "resource": ""
+    },
+    {
+      "id": "/steps/concat.md",
+      "type": "Pipeline Step",
+      "title": "concat",
+      "description": "Optional concatenation of Zarr stores along time via zarr_concat.",
+      "status": "stable",
+      "tags": [
+        "step",
+        "transform",
+        "optional"
+      ],
+      "group": "steps",
+      "resource": ""
+    },
+    {
+      "id": "/steps/netcdf2zarr.md",
+      "type": "Pipeline Step",
+      "title": "netcdf2zarr",
+      "description": "Convert CF-compliant NetCDF to Zarr using cf2zarr.convert_cf_to_zarr and a dataset-specific zarr config YAML.",
+      "status": "stable",
+      "tags": [
+        "step",
+        "transform"
+      ],
+      "group": "steps",
+      "resource": ""
+    },
+    {
+      "id": "/steps/stage.md",
+      "type": "Pipeline Step",
+      "title": "stage",
+      "description": "Acquire input data locally \u2014 from CMR/DAAC by granule id, from FTP by keyword, or directly from S3.",
+      "status": "stable",
+      "tags": [
+        "step"
+      ],
+      "group": "steps",
+      "resource": ""
+    },
+    {
+      "id": "/steps/zarr2cog.md",
+      "type": "Pipeline Step",
+      "title": "zarr2cog",
+      "description": "Convert a Zarr store to Cloud-Optimized GeoTIFFs and write a local STAC catalog.json describing them.",
+      "status": "stable",
+      "tags": [
+        "step",
+        "transform"
+      ],
+      "group": "steps",
+      "resource": ""
+    },
+    {
+      "id": "/system/automation-goal.md",
+      "type": "Objective",
+      "title": "What this bundle is for",
+      "description": "The bundle holds what a person needs to know to onboard a new CZDT essential variable and to keep the existing ones updating, with every change reviewed by a person and written so agents can assist.",
+      "status": "draft",
+      "tags": [
+        "objective"
+      ],
+      "group": "system",
+      "resource": ""
+    },
+    {
+      "id": "/system/czdt-iss-ingest-job.md",
+      "type": "Code Repository",
+      "title": "czdt-iss-ingest-job",
+      "description": "Python/Bash job wrappers that turn Earth-science granules (NetCDF, Zarr, GeoPackage) into COGs + STAC items and publish them to the CZDT MMGIS STAC API via NASA MAAP DPS.",
+      "status": "stable",
+      "tags": [
+        "repository",
+        "python",
+        "bash",
+        "maap",
+        "dps"
+      ],
+      "group": "system",
+      "resource": "https://github.com/aist-czdt/czdt-iss-ingest-job/tree/0aae10b"
+    }
+  ],
+  "links": [
+    {
+      "source": "/agents/catalog-verifier.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/agents/catalog-verifier.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/agents/catalog-verifier.md",
+      "target": "/formats/cog.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/agents/config-author.md",
+      "target": "/parameters/job-parameters.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/agents/config-author.md",
+      "target": "/parameters/variable-subselection.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/agents/config-author.md",
+      "target": "/computations/validate-job-params.md",
+      "predicate": "gated_by",
+      "typed": true
+    },
+    {
+      "source": "/agents/config-author.md",
+      "target": "/agents/job-runner.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/dataset-profiler.md",
+      "target": "/playbooks/onboard-new-dataset.md",
+      "predicate": "executes",
+      "typed": true
+    },
+    {
+      "source": "/agents/dataset-profiler.md",
+      "target": "/formats/netcdf.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/agents/dataset-profiler.md",
+      "target": "/agents/config-author.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/intake.md",
+      "target": "/playbooks/choose-pipeline.md",
+      "predicate": "executes",
+      "typed": true
+    },
+    {
+      "source": "/agents/intake.md",
+      "target": "/parameters/routing-rules.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/agents/intake.md",
+      "target": "/services/cmr.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/agents/intake.md",
+      "target": "/agents/config-author.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/intake.md",
+      "target": "/agents/dataset-profiler.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/interviewer.md",
+      "target": "/agents/knowledge-curator.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/job-runner.md",
+      "target": "/playbooks/submit-ingest-job.md",
+      "predicate": "executes",
+      "typed": true
+    },
+    {
+      "source": "/agents/job-runner.md",
+      "target": "/playbooks/rerun-catalog-with-upsert.md",
+      "predicate": "executes",
+      "typed": true
+    },
+    {
+      "source": "/agents/job-runner.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/agents/job-runner.md",
+      "target": "/agents/monitor.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/knowledge-curator.md",
+      "target": "/risks/documentation-drift.md",
+      "predicate": "mitigates",
+      "typed": true
+    },
+    {
+      "source": "/agents/monitor.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/agents/monitor.md",
+      "target": "/services/cmss-logger.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/agents/monitor.md",
+      "target": "/failures/failed-parent-retried-48h.md",
+      "predicate": "detects",
+      "typed": true
+    },
+    {
+      "source": "/agents/monitor.md",
+      "target": "/failures/silent-item-ingest-failure.md",
+      "predicate": "detects",
+      "typed": true
+    },
+    {
+      "source": "/agents/monitor.md",
+      "target": "/agents/catalog-verifier.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/monitor.md",
+      "target": "/agents/triage.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/orchestrator.md",
+      "target": "/agents/intake.md",
+      "predicate": "delegates_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/orchestrator.md",
+      "target": "/agents/job-runner.md",
+      "predicate": "delegates_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/orchestrator.md",
+      "target": "/agents/monitor.md",
+      "predicate": "delegates_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/orchestrator.md",
+      "target": "/agents/catalog-verifier.md",
+      "predicate": "delegates_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/orchestrator.md",
+      "target": "/agents/triage.md",
+      "predicate": "delegates_to",
+      "typed": true
+    },
+    {
+      "source": "/agents/orchestrator.md",
+      "target": "/system/automation-goal.md",
+      "predicate": "pursues",
+      "typed": true
+    },
+    {
+      "source": "/agents/triage.md",
+      "target": "/playbooks/triage-failed-job.md",
+      "predicate": "executes",
+      "typed": true
+    },
+    {
+      "source": "/agents/triage.md",
+      "target": "/parameters/exit-codes.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/agents/triage.md",
+      "target": "/agents/knowledge-curator.md",
+      "predicate": "hands_off_to",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-ftp-ingest.md",
+      "target": "/pipelines/ftp-staging.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-catalog-job.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-catalog-job.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "submitted_by",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-catalog-job.md",
+      "target": "/risks/documentation-drift.md",
+      "predicate": "has_risk",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-ingest.md",
+      "target": "/pipelines/daac-staging.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-localized-pipeline.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-localized-pipeline.md",
+      "target": "/pipelines/gridding-preprocessing.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-localized-pipeline.md",
+      "target": "/pipelines/cbefs-preprocessing.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-localized-pipeline.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "built_by",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-localized-pipeline.md",
+      "target": "/parameters/job-parameters.md",
+      "predicate": "accepts",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-localized-pipeline.md",
+      "target": "/parameters/routing-rules.md",
+      "predicate": "governed_by",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-preprocess-cbefs.md",
+      "target": "/pipelines/cbefs-preprocessing.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-preprocess-cbefs.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "alternative_to",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-preprocess-gridding.md",
+      "target": "/pipelines/gridding-preprocessing.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-preprocess-gridding.md",
+      "target": "/parameters/variable-subselection.md",
+      "predicate": "accepts",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-preprocess-lis.md",
+      "target": "/pipelines/lis-preprocessing.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-product-ingest.md",
+      "target": "/pipelines/generic-pipeline.md",
+      "predicate": "runs",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/czdt-iss-product-ingest.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "superseded_by",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/transformer-dps-algorithms.md",
+      "target": "/steps/netcdf2zarr.md",
+      "predicate": "implements",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/transformer-dps-algorithms.md",
+      "target": "/steps/concat.md",
+      "predicate": "implements",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/transformer-dps-algorithms.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "implements",
+      "typed": true
+    },
+    {
+      "source": "/algorithms/transformer-dps-algorithms.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "defined_in",
+      "typed": true
+    },
+    {
+      "source": "/computations/select-algorithm.md",
+      "target": "/parameters/routing-rules.md",
+      "predicate": "encodes",
+      "typed": true
+    },
+    {
+      "source": "/computations/select-algorithm.md",
+      "target": "/playbooks/choose-pipeline.md",
+      "predicate": "gates",
+      "typed": true
+    },
+    {
+      "source": "/computations/select-algorithm.md",
+      "target": "/references/skills/run-python-computation.md",
+      "predicate": "executed_with",
+      "typed": true
+    },
+    {
+      "source": "/computations/validate-job-params.md",
+      "target": "/parameters/job-parameters.md",
+      "predicate": "encodes",
+      "typed": true
+    },
+    {
+      "source": "/computations/validate-job-params.md",
+      "target": "/failures/enable-concat-ignored.md",
+      "predicate": "prevents",
+      "typed": true
+    },
+    {
+      "source": "/computations/validate-job-params.md",
+      "target": "/failures/s3-folder-steps-none.md",
+      "predicate": "prevents",
+      "typed": true
+    },
+    {
+      "source": "/computations/validate-job-params.md",
+      "target": "/playbooks/submit-ingest-job.md",
+      "predicate": "gates",
+      "typed": true
+    },
+    {
+      "source": "/computations/validate-job-params.md",
+      "target": "/references/skills/run-python-computation.md",
+      "predicate": "executed_with",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-ev-onboarded.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "checks",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-ev-onboarded.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "gates",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-ev-onboarded.md",
+      "target": "/playbooks/onboard-new-dataset.md",
+      "predicate": "gates",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-ev-onboarded.md",
+      "target": "/failures/collection-extent-mismatch.md",
+      "predicate": "detects",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-ev-onboarded.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "complements",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-ev-onboarded.md",
+      "target": "/references/skills/run-python-computation.md",
+      "predicate": "executed_with",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-stac-publication.md",
+      "target": "/failures/silent-item-ingest-failure.md",
+      "predicate": "detects",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-stac-publication.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "checks",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-stac-publication.md",
+      "target": "/playbooks/rerun-catalog-with-upsert.md",
+      "predicate": "gates",
+      "typed": true
+    },
+    {
+      "source": "/computations/verify-stac-publication.md",
+      "target": "/references/skills/run-python-computation.md",
+      "predicate": "executed_with",
+      "typed": true
+    },
+    {
+      "source": "/datasets/cbefs-chesroms.md",
+      "target": "/pipelines/cbefs-preprocessing.md",
+      "predicate": "processed_by",
+      "typed": true
+    },
+    {
+      "source": "/datasets/cbefs-chesroms.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "submitted_via",
+      "typed": true
+    },
+    {
+      "source": "/datasets/lis.md",
+      "target": "/pipelines/lis-preprocessing.md",
+      "predicate": "processed_by",
+      "typed": true
+    },
+    {
+      "source": "/datasets/lis.md",
+      "target": "/algorithms/czdt-iss-preprocess-lis.md",
+      "predicate": "submitted_via",
+      "typed": true
+    },
+    {
+      "source": "/datasets/ob-cloud-c3620139643.md",
+      "target": "/datasets/pace-swot-gridding.md",
+      "predicate": "related_to",
+      "typed": true
+    },
+    {
+      "source": "/datasets/ob-cloud-c3620139643.md",
+      "target": "/failures/maap-api-connection-refused.md",
+      "predicate": "observed_in",
+      "typed": true
+    },
+    {
+      "source": "/datasets/pace-swot-gridding.md",
+      "target": "/pipelines/gridding-preprocessing.md",
+      "predicate": "processed_by",
+      "typed": true
+    },
+    {
+      "source": "/datasets/pace-swot-gridding.md",
+      "target": "/parameters/variable-subselection.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/datasets/smap-nisar-ease2.md",
+      "target": "/pipelines/ease2-preprocessing.md",
+      "predicate": "processed_by",
+      "typed": true
+    },
+    {
+      "source": "/datasets/smap-nisar-ease2.md",
+      "target": "/essential-variables/soil-moisture.md",
+      "predicate": "measures",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/datasets/pace-swot-gridding.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "values_onboarded_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/chlorophyll.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/datasets/cbefs-chesroms.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/dissolved-oxygen.md",
+      "target": "/essential-variables/water-temperature.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/datasets/lis.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/flooded-fraction.md",
+      "target": "/essential-variables/workflow-outputs.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/impacted-population.md",
+      "target": "/pipelines/geopackage-publish.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/datasets/pace-swot-gridding.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/datasets/cbefs-chesroms.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/phytoplankton-carbon.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/datasets/lis.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/precipitation.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/reference-layers.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/datasets/cbefs-chesroms.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "values_onboarded_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/salinity.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/datasets/pace-swot-gridding.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-height.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "values_onboarded_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/sea-surface-temperature.md",
+      "target": "/failures/cog-values-wrapped-8bit.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/datasets/lis.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "values_onboarded_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/pipelines/ease2-preprocessing.md",
+      "predicate": "values_ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/datasets/smap-nisar-ease2.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/soil-moisture.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "values_onboarded_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/surface-water-extent.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/datasets/pace-swot-gridding.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-clarity.md",
+      "target": "/failures/collection-extent-mismatch.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "ingested_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "published_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/formats/zarr.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/formats/cog.md",
+      "predicate": "stored_as",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "served_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "rolled_up_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/datasets/cbefs-chesroms.md",
+      "predicate": "dataset_family",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/water-temperature.md",
+      "target": "/essential-variables/salinity.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/essential-variables/workflow-outputs.md",
+      "target": "/essential-variables/flooded-fraction.md",
+      "predicate": "includes",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/workflow-outputs.md",
+      "target": "/essential-variables/impacted-population.md",
+      "predicate": "includes",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/workflow-outputs.md",
+      "target": "/essential-variables/precipitation.md",
+      "predicate": "includes",
+      "typed": true
+    },
+    {
+      "source": "/essential-variables/workflow-outputs.md",
+      "target": "/essential-variables/soil-moisture.md",
+      "predicate": "includes",
+      "typed": true
+    },
+    {
+      "source": "/failures/bulk-insert-conflict.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/bulk-insert-conflict.md",
+      "target": "/playbooks/rerun-catalog-with-upsert.md",
+      "predicate": "remediated_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/cbefs-missing-slice.md",
+      "target": "/pipelines/cbefs-preprocessing.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/cog-values-wrapped-8bit.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/cog-values-wrapped-8bit.md",
+      "target": "/essential-variables/sea-surface-temperature.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/cog-values-wrapped-8bit.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "detected_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/collection-extent-mismatch.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/collection-extent-mismatch.md",
+      "target": "/essential-variables/water-clarity.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/collection-extent-mismatch.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "detected_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/collection-extent-mismatch.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/enable-concat-ignored.md",
+      "target": "/steps/concat.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/enable-concat-ignored.md",
+      "target": "/computations/validate-job-params.md",
+      "predicate": "prevented_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/failed-dps-status-not-detected.md",
+      "target": "/pipelines/generic-pipeline.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/failed-parent-retried-48h.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/failed-parent-retried-48h.md",
+      "target": "/agents/monitor.md",
+      "predicate": "detected_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/geoserver-layer-name-drift.md",
+      "target": "/pipelines/geopackage-publish.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-api-connection-refused.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-api-connection-refused.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "caused_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-api-connection-refused.md",
+      "target": "/agents/triage.md",
+      "predicate": "handled_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-api-timeout-nat-hairpin.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "caused_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-api-timeout-nat-hairpin.md",
+      "target": "/failures/maap-api-connection-refused.md",
+      "predicate": "related_to",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-api-timeout-nat-hairpin.md",
+      "target": "/agents/triage.md",
+      "predicate": "handled_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-py-uninstalled.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/maap-py-uninstalled.md",
+      "target": "/risks/unpinned-transformers.md",
+      "predicate": "related_risk",
+      "typed": true
+    },
+    {
+      "source": "/failures/no-catalog-json.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/no-catalog-json.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "upstream_cause",
+      "typed": true
+    },
+    {
+      "source": "/failures/no-catalog-json.md",
+      "target": "/failures/failed-parent-retried-48h.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/failures/s3-folder-steps-none.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/s3-folder-steps-none.md",
+      "target": "/computations/validate-job-params.md",
+      "predicate": "prevented_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/s3-href-region.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/s3-href-region.md",
+      "target": "/services/aws-s3.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/silent-item-ingest-failure.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/silent-item-ingest-failure.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "detected_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/silent-item-ingest-failure.md",
+      "target": "/playbooks/rerun-catalog-with-upsert.md",
+      "predicate": "remediated_by",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-non-finite-values.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/failures/stac-non-finite-values.md",
+      "target": "/steps/catalog.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/formats/cog.md",
+      "target": "/formats/stac.md",
+      "predicate": "described_by",
+      "typed": true
+    },
+    {
+      "source": "/formats/geopackage.md",
+      "target": "/services/geoserver.md",
+      "predicate": "published_to",
+      "typed": true
+    },
+    {
+      "source": "/formats/netcdf.md",
+      "target": "/formats/zarr.md",
+      "predicate": "converted_to",
+      "typed": true
+    },
+    {
+      "source": "/formats/stac.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "published_to",
+      "typed": true
+    },
+    {
+      "source": "/formats/stac.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/formats/zarr.md",
+      "target": "/formats/cog.md",
+      "predicate": "converted_to",
+      "typed": true
+    },
+    {
+      "source": "/libraries/czdt-iss-transformers.md",
+      "target": "/steps/netcdf2zarr.md",
+      "predicate": "provides",
+      "typed": true
+    },
+    {
+      "source": "/libraries/czdt-iss-transformers.md",
+      "target": "/steps/concat.md",
+      "predicate": "provides",
+      "typed": true
+    },
+    {
+      "source": "/libraries/czdt-iss-transformers.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "provides",
+      "typed": true
+    },
+    {
+      "source": "/libraries/czdt-iss-transformers.md",
+      "target": "/risks/unpinned-transformers.md",
+      "predicate": "has_risk",
+      "typed": true
+    },
+    {
+      "source": "/parameters/exit-codes.md",
+      "target": "/agents/triage.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/parameters/exit-codes.md",
+      "target": "/playbooks/triage-failed-job.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/parameters/job-parameters.md",
+      "target": "/computations/validate-job-params.md",
+      "predicate": "validated_by",
+      "typed": true
+    },
+    {
+      "source": "/parameters/job-parameters.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/parameters/job-parameters.md",
+      "target": "/agents/config-author.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/parameters/job-parameters.md",
+      "target": "/parameters/variable-subselection.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/parameters/job-parameters.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/parameters/routing-rules.md",
+      "target": "/computations/select-algorithm.md",
+      "predicate": "encoded_in",
+      "typed": true
+    },
+    {
+      "source": "/parameters/routing-rules.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "applies_to",
+      "typed": true
+    },
+    {
+      "source": "/parameters/routing-rules.md",
+      "target": "/agents/intake.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/parameters/routing-rules.md",
+      "target": "/playbooks/register-algorithm-version.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/parameters/routing-rules.md",
+      "target": "/pipelines/ease2-preprocessing.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/parameters/variable-subselection.md",
+      "target": "/pipelines/gridding-preprocessing.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/algorithms/czdt-iss-catalog-job.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/steps/catalog.md",
+      "predicate": "implements",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "writes_to",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/services/maap-secrets.md",
+      "predicate": "reads_secret",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/services/cmss-logger.md",
+      "predicate": "reports_to",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/failed-parent-retried-48h.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/bulk-insert-conflict.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/silent-item-ingest-failure.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/no-catalog-json.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/maap-api-connection-refused.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/s3-href-region.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "verified_by",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/collection-extent-mismatch.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/catalog-job.md",
+      "target": "/failures/stac-non-finite-values.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/cbefs-preprocessing.md",
+      "target": "/algorithms/czdt-iss-preprocess-cbefs.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/cbefs-preprocessing.md",
+      "target": "/datasets/cbefs-chesroms.md",
+      "predicate": "handles",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/cbefs-preprocessing.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "then_runs",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/cbefs-preprocessing.md",
+      "target": "/failures/cbefs-missing-slice.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/cbefs-preprocessing.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/daac-staging.md",
+      "target": "/algorithms/czdt-iss-ingest.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/daac-staging.md",
+      "target": "/steps/stage.md",
+      "predicate": "implements",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/daac-staging.md",
+      "target": "/services/cmr.md",
+      "predicate": "reads_from",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/daac-staging.md",
+      "target": "/services/aws-s3.md",
+      "predicate": "writes_to",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/datasets/smap-nisar-ease2.md",
+      "predicate": "handles",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "then_runs",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/pipelines/lis-preprocessing.md",
+      "predicate": "modelled_on",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/pipelines/cbefs-preprocessing.md",
+      "predicate": "modelled_on",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/steps/netcdf2zarr.md",
+      "predicate": "feeds",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/essential-variables/soil-moisture.md",
+      "predicate": "unblocks",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/parameters/routing-rules.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/ease2-preprocessing.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/ftp-staging.md",
+      "target": "/algorithms/czdt-ftp-ingest.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ftp-staging.md",
+      "target": "/steps/stage.md",
+      "predicate": "implements",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/ftp-staging.md",
+      "target": "/risks/documentation-drift.md",
+      "predicate": "has_risk",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/algorithms/czdt-iss-product-ingest.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/algorithms/czdt-iss-ingest.md",
+      "predicate": "submits",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/algorithms/transformer-dps-algorithms.md",
+      "predicate": "submits",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "superseded_by",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/pipelines/geopackage-publish.md",
+      "predicate": "calls",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/failures/failed-dps-status-not-detected.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/risks/hardcoded-endpoints.md",
+      "predicate": "has_risk",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/generic-pipeline.md",
+      "target": "/risks/documentation-drift.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/geopackage-publish.md",
+      "target": "/services/geoserver.md",
+      "predicate": "writes_to",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/geopackage-publish.md",
+      "target": "/formats/geopackage.md",
+      "predicate": "consumes",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/geopackage-publish.md",
+      "target": "/services/maap-secrets.md",
+      "predicate": "reads_secret",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/geopackage-publish.md",
+      "target": "/failures/geoserver-layer-name-drift.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/geopackage-publish.md",
+      "target": "/risks/hardcoded-endpoints.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/gridding-preprocessing.md",
+      "target": "/algorithms/czdt-iss-preprocess-gridding.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/gridding-preprocessing.md",
+      "target": "/datasets/pace-swot-gridding.md",
+      "predicate": "handles",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/gridding-preprocessing.md",
+      "target": "/steps/stage.md",
+      "predicate": "runs_step",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/gridding-preprocessing.md",
+      "target": "/parameters/variable-subselection.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/gridding-preprocessing.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "then_runs",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/gridding-preprocessing.md",
+      "target": "/failures/maap-py-uninstalled.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/lis-preprocessing.md",
+      "target": "/algorithms/czdt-iss-preprocess-lis.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/lis-preprocessing.md",
+      "target": "/datasets/lis.md",
+      "predicate": "handles",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/lis-preprocessing.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/lis-preprocessing.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "then_runs",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/lis-preprocessing.md",
+      "target": "/parameters/routing-rules.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "registered_as",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/steps/stage.md",
+      "predicate": "runs_step",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/steps/netcdf2zarr.md",
+      "predicate": "runs_step",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/steps/concat.md",
+      "predicate": "runs_step",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "runs_step",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/steps/catalog.md",
+      "predicate": "runs_step",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "triggers",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/pipelines/gridding-preprocessing.md",
+      "predicate": "routes_to",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/pipelines/cbefs-preprocessing.md",
+      "predicate": "routes_to",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/pipelines/geopackage-publish.md",
+      "predicate": "calls",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/parameters/routing-rules.md",
+      "predicate": "governed_by",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/failures/enable-concat-ignored.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/failures/s3-folder-steps-none.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/localized-pipeline.md",
+      "target": "/parameters/exit-codes.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/pipelines/stac-concat.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/stac-concat.md",
+      "target": "/formats/zarr.md",
+      "predicate": "consumes",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/stac-concat.md",
+      "target": "/steps/concat.md",
+      "predicate": "runs_step",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/stac-concat.md",
+      "target": "/services/maap-secrets.md",
+      "predicate": "reads_secret",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/stac-concat.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "submits_to",
+      "typed": true
+    },
+    {
+      "source": "/pipelines/stac-concat.md",
+      "target": "/failures/maap-api-connection-refused.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/choose-pipeline.md",
+      "target": "/agents/intake.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/choose-pipeline.md",
+      "target": "/computations/select-algorithm.md",
+      "predicate": "gated_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/choose-pipeline.md",
+      "target": "/parameters/routing-rules.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/choose-pipeline.md",
+      "target": "/playbooks/onboard-new-dataset.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/choose-pipeline.md",
+      "target": "/parameters/variable-subselection.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/agents/dataset-profiler.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/agents/config-author.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/playbooks/onboard-new-dataset.md",
+      "predicate": "extends",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/pipelines/gridding-preprocessing.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/pipelines/ease2-preprocessing.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-gibs-values.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "gated_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/agents/dataset-profiler.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/agents/config-author.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/steps/netcdf2zarr.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "gated_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/pipelines/ease2-preprocessing.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/onboard-new-dataset.md",
+      "target": "/pipelines/stac-concat.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/playbooks/onboard-new-dataset.md",
+      "predicate": "follows",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/playbooks/submit-ingest-job.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "registers",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "modifies",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/services/cmr-subscriber.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/risks/unpinned-transformers.md",
+      "predicate": "has_risk",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/register-algorithm-version.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/rerun-catalog-with-upsert.md",
+      "target": "/failures/bulk-insert-conflict.md",
+      "predicate": "remediates",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/rerun-catalog-with-upsert.md",
+      "target": "/failures/silent-item-ingest-failure.md",
+      "predicate": "remediates",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/rerun-catalog-with-upsert.md",
+      "target": "/agents/job-runner.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/rerun-catalog-with-upsert.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "gated_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/submit-ingest-job.md",
+      "target": "/agents/job-runner.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/submit-ingest-job.md",
+      "target": "/computations/validate-job-params.md",
+      "predicate": "gated_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/submit-ingest-job.md",
+      "target": "/playbooks/choose-pipeline.md",
+      "predicate": "follows",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/submit-ingest-job.md",
+      "target": "/playbooks/triage-failed-job.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/submit-ingest-job.md",
+      "target": "/references/skills/submit-dps-job.md",
+      "predicate": "uses_skill",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/submit-ingest-job.md",
+      "target": "/agents/monitor.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/playbooks/triage-failed-job.md",
+      "target": "/agents/triage.md",
+      "predicate": "executed_by",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/triage-failed-job.md",
+      "target": "/parameters/exit-codes.md",
+      "predicate": "reads",
+      "typed": true
+    },
+    {
+      "source": "/playbooks/triage-failed-job.md",
+      "target": "/agents/knowledge-curator.md",
+      "predicate": "feeds",
+      "typed": true
+    },
+    {
+      "source": "/risks/documentation-drift.md",
+      "target": "/agents/knowledge-curator.md",
+      "predicate": "mitigated_by",
+      "typed": true
+    },
+    {
+      "source": "/risks/documentation-drift.md",
+      "target": "/system/czdt-iss-ingest-job.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/risks/hardcoded-endpoints.md",
+      "target": "/pipelines/generic-pipeline.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/risks/hardcoded-endpoints.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/risks/unpinned-transformers.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/risks/unpinned-transformers.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "affects",
+      "typed": true
+    },
+    {
+      "source": "/services/aws-s3.md",
+      "target": "/pipelines/daac-staging.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/aws-s3.md",
+      "target": "/failures/s3-href-region.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/services/cmr-subscriber.md",
+      "target": "/services/cmr.md",
+      "predicate": "listens_to",
+      "typed": true
+    },
+    {
+      "source": "/services/cmr-subscriber.md",
+      "target": "/algorithms/czdt-iss-localized-pipeline.md",
+      "predicate": "submits",
+      "typed": true
+    },
+    {
+      "source": "/services/cmr-subscriber.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/services/cmr-subscriber.md",
+      "target": "/agents/intake.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/cmr-subscriber.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/services/cmr.md",
+      "target": "/pipelines/daac-staging.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/cmr.md",
+      "target": "/agents/intake.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/cmr.md",
+      "target": "/services/cmr-subscriber.md",
+      "predicate": "listened_to_by",
+      "typed": true
+    },
+    {
+      "source": "/services/cmss-logger.md",
+      "target": "/agents/monitor.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/geoserver.md",
+      "target": "/pipelines/geopackage-publish.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/geoserver.md",
+      "target": "/risks/hardcoded-endpoints.md",
+      "predicate": "has_risk",
+      "typed": true
+    },
+    {
+      "source": "/services/maap-dps.md",
+      "target": "/agents/job-runner.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/maap-dps.md",
+      "target": "/agents/monitor.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/maap-dps.md",
+      "target": "/failures/maap-api-connection-refused.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/services/maap-dps.md",
+      "target": "/failures/maap-api-timeout-nat-hairpin.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/services/maap-secrets.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/mmgis-stac-api.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "used_by",
+      "typed": true
+    },
+    {
+      "source": "/services/mmgis-stac-api.md",
+      "target": "/services/maap-secrets.md",
+      "predicate": "reads_secret",
+      "typed": true
+    },
+    {
+      "source": "/services/mmgis-stac-api.md",
+      "target": "/computations/verify-stac-publication.md",
+      "predicate": "checked_by",
+      "typed": true
+    },
+    {
+      "source": "/steps/catalog.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "implemented_by",
+      "typed": true
+    },
+    {
+      "source": "/steps/catalog.md",
+      "target": "/formats/stac.md",
+      "predicate": "consumes",
+      "typed": true
+    },
+    {
+      "source": "/steps/catalog.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "writes_to",
+      "typed": true
+    },
+    {
+      "source": "/steps/catalog.md",
+      "target": "/services/cmss-logger.md",
+      "predicate": "reports_to",
+      "typed": true
+    },
+    {
+      "source": "/steps/concat.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/steps/concat.md",
+      "target": "/formats/zarr.md",
+      "predicate": "consumes",
+      "typed": true
+    },
+    {
+      "source": "/steps/concat.md",
+      "target": "/formats/zarr.md",
+      "predicate": "produces",
+      "typed": true
+    },
+    {
+      "source": "/steps/concat.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/steps/concat.md",
+      "target": "/failures/enable-concat-ignored.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/steps/netcdf2zarr.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/steps/netcdf2zarr.md",
+      "target": "/formats/netcdf.md",
+      "predicate": "consumes",
+      "typed": true
+    },
+    {
+      "source": "/steps/netcdf2zarr.md",
+      "target": "/formats/zarr.md",
+      "predicate": "produces",
+      "typed": true
+    },
+    {
+      "source": "/steps/netcdf2zarr.md",
+      "target": "/steps/concat.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/steps/netcdf2zarr.md",
+      "target": "/steps/zarr2cog.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/steps/netcdf2zarr.md",
+      "target": "/parameters/job-parameters.md",
+      "predicate": "requires",
+      "typed": true
+    },
+    {
+      "source": "/steps/stage.md",
+      "target": "/pipelines/daac-staging.md",
+      "predicate": "implemented_by",
+      "typed": true
+    },
+    {
+      "source": "/steps/stage.md",
+      "target": "/pipelines/ftp-staging.md",
+      "predicate": "implemented_by",
+      "typed": true
+    },
+    {
+      "source": "/steps/stage.md",
+      "target": "/steps/netcdf2zarr.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/steps/stage.md",
+      "target": "/formats/netcdf.md",
+      "predicate": "produces",
+      "typed": true
+    },
+    {
+      "source": "/steps/zarr2cog.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "uses",
+      "typed": true
+    },
+    {
+      "source": "/steps/zarr2cog.md",
+      "target": "/formats/zarr.md",
+      "predicate": "consumes",
+      "typed": true
+    },
+    {
+      "source": "/steps/zarr2cog.md",
+      "target": "/formats/cog.md",
+      "predicate": "produces",
+      "typed": true
+    },
+    {
+      "source": "/steps/zarr2cog.md",
+      "target": "/formats/stac.md",
+      "predicate": "produces",
+      "typed": true
+    },
+    {
+      "source": "/steps/zarr2cog.md",
+      "target": "/steps/catalog.md",
+      "predicate": "precedes",
+      "typed": true
+    },
+    {
+      "source": "/steps/zarr2cog.md",
+      "target": "/failures/cog-values-wrapped-8bit.md",
+      "predicate": "has_failure_mode",
+      "typed": true
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/playbooks/choose-pipeline.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/playbooks/onboard-new-dataset.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/playbooks/onboard-gibs-values.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/playbooks/register-algorithm-version.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/computations/verify-ev-onboarded.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/playbooks/triage-failed-job.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/playbooks/rerun-catalog-with-upsert.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/services/cmr-subscriber.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/automation-goal.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "links_to",
+      "typed": false
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/libraries/czdt-iss-transformers.md",
+      "predicate": "depends_on",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/services/maap-dps.md",
+      "predicate": "deployed_on",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/services/mmgis-stac-api.md",
+      "predicate": "publishes_to",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/services/geoserver.md",
+      "predicate": "publishes_to",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/services/cmss-logger.md",
+      "predicate": "reports_to",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/pipelines/localized-pipeline.md",
+      "predicate": "contains",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/pipelines/generic-pipeline.md",
+      "predicate": "contains",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/pipelines/catalog-job.md",
+      "predicate": "contains",
+      "typed": true
+    },
+    {
+      "source": "/system/czdt-iss-ingest-job.md",
+      "target": "/parameters/job-parameters.md",
+      "predicate": "links_to",
+      "typed": false
+    }
+  ]
+}

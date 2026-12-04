@@ -1,0 +1,15 @@
+{
+  "params": {
+    "input_s3": "s3://example-czdt-bucket/raw/2026/09/",
+    "collection_id": "example-collection",
+    "s3_bucket": "example-czdt-bucket",
+    "role_arn": "arn:aws:iam::000000000000:role/example-czdt-role",
+    "cmss_logger_host": "https://cmss.example.org",
+    "mmgis_host": "https://mmgis.example.org",
+    "titiler_token_secret_name": "czdt_titiler_token",
+    "zarr_config_url": "s3://example-czdt-bucket/configs/generic_cfg.yaml",
+    "grid_resolution": "0.01",
+    "grid_size_lon": "500",
+    "variables": "PRECTOT PRECCON"
+  }
+}

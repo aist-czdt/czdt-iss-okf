@@ -1,0 +1,53 @@
+# Checks on every push and pull request. Nothing is built, published or deployed.
+#   * the bundle passes okf_validate.py --strict
+#   * the question queue and the TRUST-17 report build
+#   * okf.bundle.json matches the bundle (counts, statuses, content_sha256): okf_manifest.py --check
+#   * graph/ matches the bundle: okf_graph.py regenerated into a temp dir and compared
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  okf:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Python packages
+        run: python -m pip install --quiet pyyaml
+
+      - name: OKF conformance
+        run: |
+          set -eu
+          for b in bundle/*/; do python tools/okf_validate.py "${b%/}" --strict; done
+
+      - name: Question queue builds
+        run: |
+          set -eu
+          for b in bundle/*/; do python tools/okf_gaps.py "${b%/}" --json >/dev/null; done
+          python tools/okf_validate.py bundle/czdt-ingest --trust >/dev/null
+
+      - name: Manifest is current
+        run: python tools/okf_manifest.py --check
+
+      - name: Graph is current
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/okf-graph"
+          python tools/okf_graph.py bundle/czdt-ingest --out "$out" >/dev/null
+          diff -rq graph "$out" || { echo "::error::graph/ is out of date: run python tools/okf_graph.py bundle/czdt-ingest --out graph"; exit 1; }

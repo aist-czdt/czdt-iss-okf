@@ -1,0 +1,70 @@
+# TRUST-17 norms, as keys of an Agent Role's `trust:` block.
+#
+# Source: Ramachandran, R., Jha, N., Gebre, S., & Bugbee, K. (2026). TRUST-17: Proposal for
+# 17 Community Norms for Trustworthy AI Agents in Science. Draft v0.1, open for comment.
+# https://github.com/NASA-IMPACT/Trust17-Norms-for-Scientific-Agents
+# doi:10.5281/zenodo.22820729
+# Ids and titles are TRUST-17's own, so a gap can be cited as "TRUST-17 N7". `ask` is our interview
+# question for the norm, paraphrased from its text.
+#
+# Proportionate application (TRUST-17's tiers): an Agent Role declares `trust_tier`.
+#   personal     -> layer 1
+#   shared       -> layers 1 and 2; layer 3 begins to apply (reported, not required)
+#   operational  -> layers 1, 2 and 3
+# `care` is the AKD CARE phase where the norm's answer is gathered (tools/okf_gaps.py
+# files the question there): 1 scope, 2 key information, 3 reasoning & guardrails,
+# 4 implementation, 5 benchmarking.
+# `okf_validate.py --trust` warns on a missing norm in a required layer; a missing
+# layer-3 norm for a shared agent is listed as advisory.
+
+version: "TRUST-17 draft v0.1"
+tiers:
+  personal: { required: [1], advisory: [] }
+  shared: { required: [1, 2], advisory: [3] }
+  operational: { required: [1, 2, 3], advisory: [] }
+default_tier: shared
+layers:
+  1: Agent-Level
+  2: Development and Verification
+  3: Operational and Ecosystem
+norms:
+  - { id: N1, layer: 1, care: 1, title: Defined Purpose and Boundaries,
+      ask: "What is it for and for whom, what is out of scope, and how does it recognize a request outside what it was built and evaluated for?" }
+  - { id: N2, layer: 1, care: 2, title: Grounding in Appropriate and Authoritative Scientific Evidence,
+      ask: "Which evidence must its claims rest on and cite, and how does it keep evidence apart from its own interpretation?" }
+  - { id: N3, layer: 1, care: 2, title: "Controlled and Authorized Use of Tools, Data, and Services",
+      ask: "Which tools, data and services may it use, under whose identity and authority, and what does it do when an authorized one fails (never substitute silently)?" }
+  - { id: N4, layer: 1, care: 3, title: "Uncertainty, Limits, and Escalation",
+      ask: "Which limitations must it surface (missing, conflicting or ambiguous evidence; failed tools; out of scope), and when does it qualify, abstain, refuse or escalate, and to whom?" }
+  - { id: N5, layer: 1, care: 2, title: Traceability and Process Provenance,
+      ask: "What record ties an output to its evidence, dataset versions, tools, steps, human approvals and failures?" }
+  - { id: N6, layer: 2, care: 1, title: "Define Intended Use, Excluded Use, and Expected Outcomes",
+      ask: "What are its intended and excluded uses, expected behaviour and assumptions, and which failures are acceptable or unacceptable?" }
+  - { id: N7, layer: 2, care: 4, title: Develop from Explicit and Reviewable Specifications,
+      ask: "Where is its important behaviour specified as reviewable, testable requirements rather than left to the prompt?" }
+  - { id: N8, layer: 2, care: 1, title: Include Appropriate Scientific and Domain Expertise in Design and Review,
+      ask: "Which domain experts designed or reviewed it, and for which decisions?" }
+  - { id: N9, layer: 2, care: 5, title: Evaluate Against Realistic Scientific Tasks and Failure Conditions,
+      ask: "Which realistic tasks and failure cases is it evaluated on, against which acceptance criteria set before release?" }
+  - { id: N10, layer: 2, care: 3, title: Define Human Oversight and Decision Authority,
+      ask: "Where are the human review, approval, escalation and override points, and who holds them?" }
+  - { id: N11, layer: 2, care: 4, title: Version and Re-evaluate Material Changes,
+      ask: "How is it versioned, and which changes (model, prompt, grounding, tools, permissions, data) trigger re-evaluation?" }
+  - { id: N12, layer: 3, care: 1, title: Assign Clear Stewardship and Accountability,
+      ask: "Who are its scientific and technical stewards, and what is its support status?" }
+  - { id: N13, layer: 3, care: 4, title: Publish Standardized Agent Documentation,
+      ask: "Where is its maintained documentation (use, evidence, evaluation status, limits, provenance, license, stewardship)?" }
+  - { id: N14, layer: 3, care: 2, title: "Preserve Attribution, Provenance, and Scientific Lineage",
+      ask: "How do its outputs attribute the resources, models, agents, transformations and people that shaped them?" }
+  - { id: N15, layer: 3, care: 4, title: "Make Scientific Agents Discoverable, Versioned, and Citable",
+      ask: "How is it found, version-identified and cited?" }
+  - { id: N16, layer: 3, care: 5, title: Monitor Supported Agents After Release,
+      ask: "How is it monitored after release for scientific, behavioural and operational degradation?" }
+  - { id: N17, layer: 3, care: 1, title: "Govern Changes, Contributions, Deprecation, and Retirement",
+      ask: "Who decides on changes, contributions, deprecation and retirement, through what process, and where is the record?" }
+
+# CZDT additions: optional keys outside TRUST-17. They are never required.
+extensions:
+  - { id: lifecycle_phase, title: Lifecycle-phase behaviour,
+      ask: "Is it a dev (explore), I&T (deterministic, pass/fail) or ops (resilience) agent, and how does that shape its behaviour?",
+      source: "Feedback to TRUST-17 proposed by the CZDT project lead, 2026-10-22" }
